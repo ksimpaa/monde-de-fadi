@@ -3,6 +3,10 @@
 Une appli web gratuite pour lire n'importe quelle histoire en **arabe**, en **français** ou en **anglais**, de façon ludique, pensée pour un enfant de 11 ans.
 
 ## Ce qu'elle fait
+- **Créer mon histoire** : on écrit quelques mots (des canards, un prince…) et une histoire originale est écrite pour lui (Pollinations, gratuit et sans clé, limité à une histoire toutes les 45 secondes environ). Si le service est occupé, un compte à rebours s'affiche et une histoire toute prête est proposée.
+- **Trouver une histoire** : recherche dans les contes d'Andersen sur Wikisource (domaine public), avec leurs illustrations d'origine. Certains contes tristes ou effrayants sont exclus.
+- **Mode livre** : bouton « Livre » pour tourner les pages comme un vrai livre, à la souris ou au doigt (StPageFlip, licence MIT).
+- Des dessins pour chaque page (Pollinations, mode `safe=true`, construit uniquement à partir des mots de l'histoire). Peut être coupé dans Réglages.
 - Coller un texte, ouvrir un PDF/TXT, ou photographier des pages (lecture des photos avec Tesseract.js, directement dans le navigateur).
 - La langue du texte est devinée toute seule.
 - Lecture page par page avec **Précédent / Écouter / Suivant** (ou glisser le doigt, ou les flèches du clavier).
@@ -17,6 +21,9 @@ Aucune clé API, aucun serveur. Tout est dans `index.html`.
 - Traduction : traducteur intégré de Chrome quand il est disponible, sinon l'API gratuite MyMemory (environ 5 000 caractères par jour, 50 000 si on ajoute un e-mail dans Réglages). Chaque chapitre n'est traduit qu'une fois puis gardé.
 - Photos : Tesseract.js. PDF : pdf.js.
 - La progression est enregistrée dans le navigateur (localStorage).
+
+## Sécurité
+Les sujets et les textes créés passent par une liste de mots interdits ; les consignes demandent une histoire gentille, sans violence ni peur.
 
 ## Mise en ligne
 GitHub Pages, depuis la branche `main`, dossier racine.

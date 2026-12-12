@@ -1,13 +1,43 @@
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
 const fs=require('fs');
 const WAV=(()=>{const n=4000,b=Buffer.alloc(44+n*2);b.write('RIFF',0);b.writeUInt32LE(36+n*2,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(16000,24);b.writeUInt32LE(32000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(n*2,40);return b})();
+const PNG=fs.readFileSync('/tmp/t/pic.png');
+const STORY=`Lila la petite cane
+
+Lila était une petite cane jaune qui vivait au bord d’un grand lac bleu avec sa maman et ses six frères. Elle rêvait de voir la mer.
+
+Un matin, Lila rencontra Max, une grenouille très drôle qui chantait sur une feuille de nénuphar. Max connaissait le chemin de la rivière.
+
+Ensemble, ils suivirent la rivière pendant toute la journée. Ils virent un moulin, un pont de pierre et un village avec des maisons rouges.
+
+Le soir, ils dormirent sous un grand arbre. Une chouette gentille, Madame Plume, leur raconta des histoires sous les étoiles.
+
+Le lendemain, la rivière devint plus large et plus salée. Lila sentit le vent du large dans ses plumes et poussa un cri de joie.
+
+Enfin, ils arrivèrent à la mer. Les vagues étaient immenses et brillantes. Lila nagea dans l’eau fraîche et rit avec Max.
+
+Un vieux crabe leur montra des coquillages de toutes les couleurs. Lila en choisit un blanc pour sa maman et un bleu pour chaque frère.
+
+Quand Lila rentra au lac, toute sa famille l’attendait. Elle raconta son voyage, et tout le monde voulut voir la mer à son tour.`;
+const WSHTML='<div class="mw-parser-output"><div class="ws-header">Contes</div><p>Il faisait bien beau à la campagne ; c’était l’été. Les blés étaient jaunes, l’avoine verte, le foin en meules dans les prairies vertes.</p><p><img src="//upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Canard.jpg/300px-Canard.jpg" width="300" height="200"></p><p>Au milieu des rayons du soleil s’élevait un vieux château entouré de fossés profonds, et au pied des murs poussaient des feuilles énormes.</p><p>Là, une cane avait établi son nid ; elle couvait ses petits canards, mais cela commençait à l’ennuyer beaucoup, car ses petits tardaient bien à venir.</p><p>Enfin un œuf craqua après l’autre : pip ! pip ! Tous les jaunes d’œufs étaient devenus vivants et sortaient la tête.</p><p>Mais le plus gros œuf était toujours là. Le dernier petit canard qui en sortit était grand et bien laid, tout gris.</p></div>';
 const res=[];const ok=(c,m)=>{res.push((c?'PASS ':'FAIL ')+m)};
 async function setup(b,vp){const ctx=await b.newContext({viewport:vp});const p=await ctx.newPage();p.errs=[];p.tts=[];p.mm=[];
- p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts|favicon/.test(m.text()))p.errs.push(m.text())});
+ p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts|favicon|402/.test(m.text()))p.errs.push(m.text())});
  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
  await ctx.route(/cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js\/3\.11\.174\/(.*)$/,r=>{const f=r.request().url().split('/').pop();r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync('/tmp/t/node_modules/pdfjs-dist/build/'+f)})});
  await ctx.route(/translate\.google\.com\/translate_tts/,r=>{p.tts.push(new URL(r.request().url()).searchParams.get('tl'));r.fulfill({status:200,contentType:'audio/wav',body:WAV})});
  await ctx.route(/api\.mymemory\.translated\.net/,r=>{const u=new URL(r.request().url());p.mm.push(u.searchParams.get('langpair'));const to=u.searchParams.get('langpair').split('|')[1];r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({responseStatus:200,responseData:{translatedText:'['+to+'] '+u.searchParams.get('q')}})})});
+
+ p.ai=0;p.aiMode='wait';p.img=0;p.ws=[];
+ await ctx.route(/text\.pollinations\.ai/,r=>{p.ai++;if(p.aiMode==='wait')return r.fulfill({status:402,contentType:'application/json',body:'{"error":"Queue full. Please wait 2 seconds before your next request."}'});r.fulfill({status:200,contentType:'text/plain',body:STORY})});
+ await ctx.route(/image\.pollinations\.ai/,r=>{p.img++;r.fulfill({status:200,contentType:'image/png',body:PNG})});
+ await ctx.route(/upload\.wikimedia\.org/,r=>r.fulfill({status:200,contentType:'image/png',body:PNG}));
+ await ctx.route(/cdn\.jsdelivr\.net\/npm\/page-flip@2\.0\.7/,r=>r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync('/tmp/t/node_modules/page-flip/dist/js/page-flip.browser.js')}));
+ await ctx.route(/wikisource\.org\/w\/api\.php/,r=>{const u=new URL(r.request().url());p.ws.push(u.searchParams.get('action')+':'+(u.searchParams.get('list')||''));let j;
+  if(u.searchParams.get('list')==='search')j={query:{search:[{title:'Contes d’Andersen/Le Vilain Petit Canard'},{title:'Contes d’Andersen/Les Souliers rouges'},{title:'Contes d’Andersen/La Petite Sirène/Notes'},{title:'Contes d’Andersen/Les Cygnes sauvages'}]}};
+  else if(u.searchParams.get('list')==='prefixsearch')j={query:{prefixsearch:[{title:'Contes d’Andersen/La Princesse sur un pois'},{title:'Contes d’Andersen/Le Briquet'},{title:'Contes d’Andersen/La Petite Fille aux allumettes'}]}};
+  else j={parse:{title:u.searchParams.get('page'),text:WSHTML}};
+  r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(j)})});
  await p.goto('http://localhost:8765/');return p}
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
 for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,name:'phone'}]){
@@ -60,17 +90,71 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  // english quiz
  await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);
  // txt upload
- await p.click('[data-act=new]');await p.setInputFiles('#f','/tmp/t/story.txt');await p.waitForFunction(()=>document.querySelector('#tx').value.includes('Leo'));
+ await p.click('[data-act=new]');await p.waitForTimeout(200);await p.click('[data-act=tab][data-k=own]');await p.setInputFiles('#f','/tmp/t/story.txt');await p.waitForFunction(()=>document.querySelector('#tx').value.includes('Leo'));
  ok(await p.$eval('[data-act=lang].on',e=>e.dataset.l)==='en',N+': TXT upload, detected English');
  await p.click('[data-act=create]');await p.waitForSelector('#pager');
  for(let k=0;k<5&&!(await p.$('.q'));k++)await p.click('[data-act=next]');
  const qe=await p.$$eval('.q legend',e=>e.map(x=>x.textContent));ok(qe.length>=3,N+': English story has '+qe.length+' questions');if(N==='desktop')console.log('QUESTIONS EN:\n'+qe.join('\n'));
  // pdf upload
- await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);await p.click('[data-act=new]');await p.setInputFiles('#f','/tmp/t/story.pdf');
+ await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);await p.click('[data-act=new]');await p.waitForTimeout(200);await p.click('[data-act=tab][data-k=own]');await p.setInputFiles('#f','/tmp/t/story.pdf');
  await p.waitForFunction(()=>document.querySelector('#tx').value.includes('Rusty'),null,{timeout:20000}).then(()=>ok(true,N+': PDF text extracted'),()=>ok(false,N+': PDF text extracted'));
  await p.click('[data-act=create]');await p.waitForSelector('#pager');
  // home
  await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);ok(await p.$$eval('.book',e=>e.length)===3,N+': library shows 3 books');
+
+ // ---- create a story ----
+ const title=()=>p.$eval('.bhead h1',e=>e.textContent);
+ await p.click('[data-act=new]');await p.waitForTimeout(250);
+ ok(await p.$eval('.tab.on',e=>e.dataset.k)==='make',N+': add page opens on "create my story" tab');
+ await p.screenshot({path:`/tmp/t/${N}-make.png`});await p.click('.chip2 >> nth=0');ok((await p.inputValue('#tp')).length>2,N+': idea chip fills the topic');
+ await p.click('[data-act=lang][data-l=fr]');
+ await p.click('[data-act=make]');
+ await p.waitForSelector('[data-act=tpl]',{timeout:8000}).then(()=>ok(true,N+': busy free service: countdown + ready-made story offered'),()=>ok(false,N+': busy free service: countdown + ready-made story offered'));
+ ok(/\d/.test(await p.textContent('#msg')),N+': countdown shown "'+(await p.textContent('#msg')).trim()+'"');
+ await p.waitForFunction(()=>window.__x||document.querySelector('#msg')&&!/\d/.test(document.querySelector('#msg').textContent),null,{timeout:9000}).catch(()=>{});
+ ok(p.ai>=2,N+': retries automatically after waiting ('+p.ai+' calls)');
+ await p.click('[data-act=tpl]');await p.waitForSelector('#pager');ok(/Sami/.test(await title()),N+': ready-made story opens ('+await title()+')');
+ await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);await p.click('[data-act=new]');await p.waitForTimeout(250);
+ p.aiMode='ok';await p.fill('#tp','des canards');await p.click('[data-act=make]');await p.waitForSelector('#pager',{timeout:10000});
+ ok(/Lila/.test(await title()),N+': created story opens ('+await title()+')');
+ await p.waitForSelector('.pic img.ok',{timeout:8000}).then(()=>ok(true,N+': drawn picture shown'),()=>ok(false,N+': drawn picture shown'));
+ const isrc=await p.$eval('.pic img',e=>e.src).catch(()=>'');ok(/image\.pollinations\.ai\/prompt\/.*safe=true/.test(isrc),N+': picture uses safe mode');
+ // ---- book mode ----
+ await p.click('[data-act=bookmode]');await p.waitForSelector('#flip .stf__item',{timeout:8000}).then(()=>ok(true,N+': book mode opens'),()=>ok(false,N+': book mode opens'));
+ await p.waitForTimeout(500);await p.screenshot({path:`/tmp/t/${N}-book.png`});
+ const pgi=async()=>+(await pg()).match(/(\d+)\/\d+\s*$/)[1];
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),N+': no overflow in book mode');
+ const vis=await p.$$eval('#flip .stf__item',e=>e.filter(x=>x.offsetWidth>0&&getComputedStyle(x).display!=='none').length);ok(vis>=1,N+': '+vis+' page(s) visible');
+ const p0=await pgi();await p.click('[data-act=next]');await p.waitForTimeout(1400);const p1=await pgi();ok(p1>p0,N+': Next flips the page ('+p0+'→'+p1+')');
+ await p.click('[data-act=prev]');await p.waitForTimeout(1400);ok(await pgi()===p0,N+': Previous flips back');
+ // drag with mouse from right edge to left
+ const bx=await p.$$eval('#flip .stf__item',es=>{const rs=es.filter(x=>getComputedStyle(x).display!=='none').map(x=>x.getBoundingClientRect());return{x:Math.max(...rs.map(r=>r.right)),y:Math.max(...rs.map(r=>r.bottom)),l:Math.min(...rs.map(r=>r.left)),t:Math.min(...rs.map(r=>r.top))}});
+ ok(bx.y<=(await p.$eval('#pager',e=>e.getBoundingClientRect().top))+2,N+': whole book fits above the buttons');
+ ok(await p.$$eval('#flip .fp .text',es=>es.every(x=>{const o=x.closest('.stf__item');const sh=getComputedStyle(o).display==='none';return sh||x.scrollHeight<=x.clientHeight+2})),N+': text fits inside the visible pages');
+ await p.mouse.move(bx.x-8,bx.y-12);await p.mouse.down();for(let k=1;k<=12;k++)await p.mouse.move(bx.x-8-(bx.x-bx.l)*k/12,bx.y-12-k*4);await p.mouse.up();await p.waitForTimeout(1500);
+ ok(await pgi()>p0,N+': dragging the corner turns the page ('+await pgi()+')');
+ await p.click('[data-act=prev]');await p.waitForTimeout(1400);
+ await p.click('[data-act=readall]');await p.waitForTimeout(400);ok(await p.$('#flip .para.on')!==null,N+': listening highlights text inside the book');await p.click('[data-act=readall]');
+ const wv=await p.$$('#flip a.w');let opened=false;for(const w of wv){if(await w.isVisible()){const bb=await w.boundingBox();if(bb&&bb.x>bx.l+40&&bb.y>bx.t+40){await w.click();opened=await p.isVisible('#ov');break}}}
+ ok(opened,N+': tapping a word in the book opens its card');if(opened)await p.click('[data-act=close]');
+ for(let k=0;k<6&&!(await p.$('.q'));k++){await p.click('[data-act=next]');await p.waitForTimeout(1300)}
+ ok(await p.$('.q')!==null,N+': last page of the book leads to the questions');
+ await p.click('[data-act=prev]');await p.waitForTimeout(600);ok(await p.$('#flip .stf__item')!==null,N+': going back from questions reopens the book');
+ await p.click('[data-act=vl][data-l=ar]');await p.waitForSelector('#flip .text[lang=ar]',{timeout:8000}).then(()=>ok(true,N+': book in Arabic'),()=>ok(false,N+': book in Arabic'));
+ await p.waitForTimeout(400);await p.screenshot({path:`/tmp/t/${N}-book-ar.png`});
+ await p.click('[data-act=vl][data-l=fr]');await p.waitForTimeout(400);
+ await p.click('[data-act=bookmode]');await p.waitForSelector('.text');ok(await p.$('#flip')===null,N+': back to page mode');
+ // ---- find a story ----
+ await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);await p.click('[data-act=new]');await p.waitForTimeout(250);
+ await p.click('[data-act=tab][data-k=find]');await p.fill('#tp','canard');await p.click('[data-act=find]');await p.waitForSelector('.resb',{timeout:8000});
+ await p.screenshot({path:`/tmp/t/${N}-find.png`});const rs=await p.$$eval('.resb b',e=>e.map(x=>x.textContent));ok(rs.length===2&&!rs.some(x=>/Souliers|Notes/.test(x)),N+': web results filtered for kids '+JSON.stringify(rs));
+ await p.click('.resb >> nth=0');await p.waitForSelector('#pager',{timeout:10000});ok(/Canard/.test(await title()),N+': web story opens ('+await title()+')');
+ await p.waitForSelector('.pic img.web.ok',{timeout:8000}).then(()=>ok(true,N+': original book illustration shown'),()=>ok(false,N+': original book illustration shown'));
+ for(let k=0;k<5&&!(await p.$('.q'));k++)await p.click('[data-act=next]');
+ ok(await p.$('a[href*="wikisource.org"]')!==null,N+': source credited on end page');
+ await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);await p.click('[data-act=new]');await p.waitForTimeout(250);await p.click('[data-act=tab][data-k=find]');
+ await p.fill('#tp','');await p.click('[data-act=find]');await p.waitForSelector('.resb',{timeout:8000});const rs2=await p.$$eval('.resb b',e=>e.map(x=>x.textContent));
+ ok(rs2.length===2&&!rs2.some(x=>/allumettes/.test(x)),N+': empty search proposes safe random tales '+JSON.stringify(rs2));
  // dico & game
  await p.click('[data-act=nav][data-h=dico]');await p.waitForTimeout(250);const nw=await p.$$eval('.dw',e=>e.length);ok(nw>=4,N+': dictionary has '+nw+' words');
  await p.click('[data-act=nav][data-h=play]');await p.waitForTimeout(250);ok(await p.isVisible('.pq'),N+': word challenge starts');
