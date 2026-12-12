@@ -28,6 +28,10 @@ async function setup(b,vp){const ctx=await b.newContext({viewport:vp});const p=a
  await ctx.route(/translate\.google\.com\/translate_tts/,r=>{p.tts.push(new URL(r.request().url()).searchParams.get('tl'));r.fulfill({status:200,contentType:'audio/wav',body:WAV})});
  await ctx.route(/api\.mymemory\.translated\.net/,r=>{const u=new URL(r.request().url());p.mm.push(u.searchParams.get('langpair'));const to=u.searchParams.get('langpair').split('|')[1];r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({responseStatus:200,responseData:{translatedText:'['+to+'] '+u.searchParams.get('q')}})})});
 
+
+ p.gt=[];await ctx.route(/translate\.googleapis\.com\/translate_a\/single/,r=>{const u=new URL(r.request().url());const q=u.searchParams.get('q'),to=u.searchParams.get('tl'),sl=u.searchParams.get('sl');p.gt.push(sl+'|'+to);
+  if(q==='mer'&&sl!=='auto')return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify([[[q,q,null,null,10]],null,sl])});
+  const out=(to==='ar'?'ترجمة ':'')+'['+to+'] '+q;r.fulfill({status:200,contentType:'application/json',body:JSON.stringify([[[out,q,null,null,3]],null,sl])})});
  p.ai=0;p.aiMode='wait';p.img=0;p.ws=[];
  await ctx.route(/text\.pollinations\.ai/,r=>{p.ai++;if(p.aiMode==='wait')return r.fulfill({status:402,contentType:'application/json',body:'{"error":"Queue full. Please wait 2 seconds before your next request."}'});r.fulfill({status:200,contentType:'text/plain',body:STORY})});
  await ctx.route(/image\.pollinations\.ai/,r=>{p.img++;r.fulfill({status:200,contentType:'image/png',body:PNG})});
@@ -70,11 +74,17 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  await p.click('[data-act=readall]');await p.waitForTimeout(300);ok(p.tts.includes('en'),N+': listen in English');await p.click('[data-act=readall]');
  await p.click('[data-act=vl][data-l=ar]');await p.waitForSelector('.text[lang=ar]');ok(await p.$eval('.text',e=>e.dir)==='rtl',N+': Arabic shown right-to-left');
  await p.click('[data-act=readall]');await p.waitForTimeout(300);ok(p.tts.includes('ar'),N+': listen in Arabic uses online voice');await p.click('[data-act=readall]');
- const before=p.mm.length;await p.click('[data-act=vl][data-l=en]');await p.waitForSelector('.text[lang=en]');ok(p.mm.length===before,N+': translation cached, no new request');
+ const before=p.gt.length+p.mm.length;await p.click('[data-act=vl][data-l=en]');await p.waitForSelector('.text[lang=en]');ok(p.gt.length+p.mm.length===before,N+': translation cached, no new request');
  await p.click('[data-act=vl][data-l=fr]');await p.waitForSelector('.text[lang=fr]');
  // word
- await p.click('.w >> nth=8');ok(await p.isVisible('#ov'),N+': tapping a word opens card');await p.click('[data-act=askw]');await p.waitForSelector('.tri');ok((await p.textContent('.tri')).includes('[ar]'),N+': word translated to 3 languages');
+ await p.click('.w >> nth=8');ok(await p.isVisible('#ov'),N+': tapping a word opens card');await p.click('[data-act=askw]');await p.waitForSelector('.tri');ok(/[\u0600-\u06FF]/.test(await p.textContent('.tri'))&&(await p.textContent('.tri')).includes('[en]'),N+': word translated, Arabic row is in Arabic');
  await p.click('[data-act=addlook]');await p.click('[data-act=close]');
+ // a service answering with the untranslated word must not be shown
+ const merH=await p.evaluateHandle(()=>[...document.querySelectorAll('.text .w')].find(e=>/^mer\W*$/.test(e.textContent)));
+ if(await merH.evaluate(e=>!!e)){await merH.click();await p.click('[data-act=askw]');await p.waitForSelector('.tri');const ar=await p.$eval('.tri div:first-child span',e=>e.textContent);ok(/[؀-ۿ]/.test(ar)&&ar!=='mer',N+': untranslated answer refused, Arabic shown ("'+ar+'")');await p.click('[data-act=close]')}
+ else ok(false,N+': word "mer" on page');
+ // an old wrong translation saved earlier gets fixed by itself
+ await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('fadi-reader-v1'));s.words.push({w:'long',lang:'en',meaning:'',fr:'long',en:'long',ar:'long'});localStorage.setItem('fadi-reader-v1',JSON.stringify(s))});await p.reload();await p.waitForSelector('#pager');await p.waitForTimeout(300);
  // end page
  await p.click('[data-act=next]');await p.click('[data-act=next]');ok(/3\/3/.test(await pg()),N+': reached chapter end page');
  const qs=await p.$$eval('.q legend',e=>e.map(x=>x.textContent));ok(qs.length>=3,N+': '+qs.length+' story questions');if(N==='desktop')console.log('QUESTIONS FR:\n'+qs.join('\n'));
@@ -119,29 +129,34 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  ok(/Lila/.test(await title()),N+': created story opens ('+await title()+')');
  await p.waitForSelector('.pic img.ok',{timeout:8000}).then(()=>ok(true,N+': drawn picture shown'),()=>ok(false,N+': drawn picture shown'));
  const isrc=await p.$eval('.pic img',e=>e.src).catch(()=>'');ok(/image\.pollinations\.ai\/prompt\/.*safe=true/.test(isrc),N+': picture uses safe mode');
- // ---- book mode ----
- await p.click('[data-act=bookmode]');await p.waitForSelector('#flip .stf__item',{timeout:8000}).then(()=>ok(true,N+': book mode opens'),()=>ok(false,N+': book mode opens'));
- await p.waitForTimeout(500);await p.screenshot({path:`/tmp/t/${N}-book.png`});
+ // ---- book mode (3D) ----
+ await p.click('[data-act=bookmode]');await p.waitForSelector('#flip .b3',{timeout:8000}).then(()=>ok(true,N+': 3D book opens'),()=>ok(false,N+': 3D book opens'));
+ await p.waitForTimeout(600);await p.screenshot({path:`/tmp/t/${N}-book.png`});
  const pgi=async()=>+(await pg()).match(/(\d+)\/\d+\s*$/)[1];
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),N+': no overflow in book mode');
- const vis=await p.$$eval('#flip .stf__item',e=>e.filter(x=>x.offsetWidth>0&&getComputedStyle(x).display!=='none').length);ok(vis>=1,N+': '+vis+' page(s) visible');
- const p0=await pgi();await p.click('[data-act=next]');await p.waitForTimeout(1400);const p1=await pgi();ok(p1>p0,N+': Next flips the page ('+p0+'→'+p1+')');
- await p.click('[data-act=prev]');await p.waitForTimeout(1400);ok(await pgi()===p0,N+': Previous flips back');
- // drag with mouse from right edge to left
- const bx=await p.$$eval('#flip .stf__item',es=>{const rs=es.filter(x=>getComputedStyle(x).display!=='none').map(x=>x.getBoundingClientRect());return{x:Math.max(...rs.map(r=>r.right)),y:Math.max(...rs.map(r=>r.bottom)),l:Math.min(...rs.map(r=>r.left)),t:Math.min(...rs.map(r=>r.top))}});
- ok(bx.y<=(await p.$eval('#pager',e=>e.getBoundingClientRect().top))+2,N+': whole book fits above the buttons');
- ok(await p.$$eval('#flip .fp .text',es=>es.every(x=>{const o=x.closest('.stf__item');const sh=getComputedStyle(o).display==='none';return sh||x.scrollHeight<=x.clientHeight+2})),N+': text fits inside the visible pages');
- await p.mouse.move(bx.x-8,bx.y-12);await p.mouse.down();for(let k=1;k<=12;k++)await p.mouse.move(bx.x-8-(bx.x-bx.l)*k/12,bx.y-12-k*4);await p.mouse.up();await p.waitForTimeout(1500);
- ok(await pgi()>p0,N+': dragging the corner turns the page ('+await pgi()+')');
- await p.click('[data-act=prev]');await p.waitForTimeout(1400);
+ const land=await p.$eval('#flip .b3',e=>e.classList.contains('land'));ok(land===(N==='desktop'),N+': '+(land?'two-page spread':'single page')+' layout');
+ const bb=await p.$eval('#flip .b3',e=>{const r=e.getBoundingClientRect();return{x:r.right,y:r.bottom,l:r.left,t:r.top,w:r.width,h:r.height}});
+ ok(bb.y<=(await p.$eval('#pager',e=>e.getBoundingClientRect().top)),N+': whole book fits above the buttons');
+ ok(await p.$$eval('#flip .leaf.pg .text',es=>es.every(x=>x.scrollHeight<=x.clientHeight+2)),N+': text fits on every page');
+ const p0=await pgi();await p.click('[data-act=next]');await p.waitForTimeout(250);
+ ok(await p.$('#flip .leaf.anim .strip .strip')!==null,N+': page bends while turning (curl strips)');
+ await p.waitForTimeout(800);const p1=await pgi();ok(p1>p0,N+': Next turns the page ('+p0+'→'+p1+')');
+ await p.click('[data-act=prev]');await p.waitForTimeout(1000);ok(await pgi()===p0,N+': Previous turns back');
+ // drag with mouse from right edge to the left
+ const sx=land?bb.x-20:bb.x-20,sy=bb.t+bb.h*0.6;await p.mouse.move(sx,sy);await p.mouse.down();
+ for(let k=1;k<=10;k++){await p.mouse.move(sx-(bb.w*0.8)*k/10,sy-k*2);await p.waitForTimeout(16)}
+ ok(await p.$('#flip .leaf.anim')!==null,N+': page follows the mouse while dragging');
+ await p.mouse.up();await p.waitForTimeout(900);ok(await pgi()>p0,N+': dragging turns the page ('+await pgi()+')');
+ await p.click('[data-act=prev]');await p.waitForTimeout(1000);
+ // small drag then release: page falls back
+ await p.mouse.move(sx,sy);await p.mouse.down();for(let k=1;k<=5;k++){await p.mouse.move(sx-k*12,sy);await p.waitForTimeout(30)}await p.waitForTimeout(200);await p.mouse.up();await p.waitForTimeout(700);ok(await pgi()===p0,N+': short drag lets the page fall back');
  await p.click('[data-act=readall]');await p.waitForTimeout(400);ok(await p.$('#flip .para.on')!==null,N+': listening highlights text inside the book');await p.click('[data-act=readall]');
- const wv=await p.$$('#flip a.w');let opened=false;for(const w of wv){if(await w.isVisible()){const bb=await w.boundingBox();if(bb&&bb.x>bx.l+40&&bb.y>bx.t+40){await w.click();opened=await p.isVisible('#ov');break}}}
- ok(opened,N+': tapping a word in the book opens its card');if(opened)await p.click('[data-act=close]');
- for(let k=0;k<6&&!(await p.$('.q'));k++){await p.click('[data-act=next]');await p.waitForTimeout(1300)}
+ const wi=await p.$$eval('#flip .leaf.pg .w',es=>es.findIndex(e=>{const r=e.getBoundingClientRect();return r.width>0&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e}));await p.click(`#flip .leaf.pg .w >> nth=${wi}`);ok(await p.isVisible('#ov'),N+': tapping a word in the book opens its card');await p.click('[data-act=close]');
+ for(let k=0;k<8&&!(await p.$('.q'));k++){await p.click('[data-act=next]');await p.waitForTimeout(950)}
  ok(await p.$('.q')!==null,N+': last page of the book leads to the questions');
- await p.click('[data-act=prev]');await p.waitForTimeout(600);ok(await p.$('#flip .stf__item')!==null,N+': going back from questions reopens the book');
- await p.click('[data-act=vl][data-l=ar]');await p.waitForSelector('#flip .text[lang=ar]',{timeout:8000}).then(()=>ok(true,N+': book in Arabic'),()=>ok(false,N+': book in Arabic'));
- await p.waitForTimeout(400);await p.screenshot({path:`/tmp/t/${N}-book-ar.png`});
+ await p.click('[data-act=prev]');await p.waitForTimeout(600);ok(await p.$('#flip .b3')!==null,N+': going back from questions reopens the book');
+ await p.click('[data-act=vl][data-l=ar]');await p.waitForSelector('#flip .b3.rtl .text[lang=ar]',{timeout:8000,state:'attached'}).then(()=>ok(true,N+': Arabic book opens right-to-left'),()=>ok(false,N+': Arabic book opens right-to-left'));
+ await p.waitForTimeout(400);await p.click('[data-act=prev]');await p.waitForTimeout(350);await p.screenshot({path:`/tmp/t/${N}-book-ar-turn.png`});await p.waitForTimeout(700);await p.screenshot({path:`/tmp/t/${N}-book-ar.png`});
  await p.click('[data-act=vl][data-l=fr]');await p.waitForTimeout(400);
  await p.click('[data-act=bookmode]');await p.waitForSelector('.text');ok(await p.$('#flip')===null,N+': back to page mode');
  // ---- find a story ----
@@ -156,7 +171,7 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  await p.fill('#tp','');await p.click('[data-act=find]');await p.waitForSelector('.resb',{timeout:8000});const rs2=await p.$$eval('.resb b',e=>e.map(x=>x.textContent));
  ok(rs2.length===2&&!rs2.some(x=>/allumettes/.test(x)),N+': empty search proposes safe random tales '+JSON.stringify(rs2));
  // dico & game
- await p.click('[data-act=nav][data-h=dico]');await p.waitForTimeout(250);const nw=await p.$$eval('.dw',e=>e.length);ok(nw>=4,N+': dictionary has '+nw+' words');
+ await p.click('[data-act=nav][data-h=dico]');await p.waitForTimeout(250);await p.waitForTimeout(800);ok(await p.evaluate(()=>{const w=JSON.parse(localStorage.getItem('fadi-reader-v1')).words.find(x=>x.w==='long');return !w||/[؀-ۿ]/.test(w.ar)}),N+': old wrong translation in dico fixed');const nw=await p.$$eval('.dw',e=>e.length);ok(nw>=4,N+': dictionary has '+nw+' words');
  await p.click('[data-act=nav][data-h=play]');await p.waitForTimeout(250);ok(await p.isVisible('.pq'),N+': word challenge starts');
  for(let k=0;k<12&&await p.$('[data-act=pans]');k++){await p.click('[data-act=pans] >> nth=0');await p.waitForTimeout(2000)}
  ok(await p.isVisible('text=/\\d+\\/\\d+/'),N+': word challenge finishes with score');

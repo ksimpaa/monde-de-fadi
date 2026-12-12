@@ -196,17 +196,45 @@ input#tp{font-size:19px;min-height:54px}
 .modeb{margin-inline-start:auto;min-height:46px;padding:4px 16px;border-radius:999px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 .bhead h1{flex:1;min-width:0}
 .chap.bk{padding:8px;background:none;border:0}
-.bookwrap{max-width:1240px;margin:0 auto}
-.fp{background:#fffdf6;color:#1d1a4d;box-shadow:inset 0 0 30px #0001;border:1px solid #eadfc4;overflow:hidden}
-.fp .fpi{padding:14px 16px 24px;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
-.fp .pic{flex:none;height:30%;overflow:hidden;border-radius:14px;background:#e9f3fb}
-.fp .pic>svg,.fp .pic img{width:100%;height:100%;object-fit:cover}
-.fp h2{font-size:20px;margin:2px 0;line-height:1.2}
-.fp .text{flex:1;min-height:0;font-size:17px;line-height:1.55;overflow:hidden}
-.fp .text:lang(ar){font-size:20px;line-height:1.75}
-.fp .para{margin:0 0 6px;padding:1px 4px}
-.fp a.w{color:inherit;text-decoration:none;cursor:pointer}
-#flip .stf__wrapper{height:100%}
+.bookwrap{position:relative;padding:18px 0 30px;overflow:hidden}
+.b3{position:relative;margin:0 auto;perspective:2600px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.b3.moving{cursor:grabbing}
+.b3 .bk{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(7deg);transform-origin:50% 55%}
+.b3.port .bk{transform:rotateX(4deg)}
+.b3.rtl .bk{transform:rotateX(7deg) scaleX(-1)}
+.b3.rtl.port .bk{transform:rotateX(4deg) scaleX(-1)}
+.b3.rtl .pgc{transform:scaleX(-1)}
+.b3 .cover{position:absolute;inset:-10px -14px -14px;border-radius:12px;background:linear-gradient(90deg,#4b2380,#7b3fb0 47%,#2e1052 50%,#7b3fb0 53%,#4b2380);transform:translateZ(-14px);box-shadow:0 30px 40px -18px #000b,inset 0 0 0 3px #ffffff22}
+.b3.port .cover{inset:-10px -14px -14px -12px;background:linear-gradient(90deg,#2e1052,#7b3fb0 7%,#4b2380)}
+.b3 .edge{position:absolute;top:3px;bottom:-5px;transform:translateZ(-10px);background:repeating-linear-gradient(90deg,#e9dfc3 0 1px,#fffaf0 1px 3px);border-radius:3px}
+.b3 .el{left:calc(-1*var(--tl));width:var(--tl)}.b3 .er{right:calc(-1*var(--tr));width:var(--tr)}
+.b3 .leaf{position:absolute;top:0;bottom:0;width:var(--pw);left:var(--pw);transform-style:preserve-3d;transform-origin:0 50%}
+.b3.port .leaf{left:0}
+.b3 .leaf.base{transform:translateZ(-6px)}.b3 .leaf.base.l{left:0}
+.b3 .face{position:absolute;inset:0;overflow:hidden;background:#fffdf6;color:#1d1a4d;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b3 .face.back{transform:rotateY(180deg)}
+.b3 .face::before,.b3 .sf::before,.b3 .sb::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}
+.b3 .face.front::before{background:linear-gradient(90deg,#00000030,#0000 7%,#0000 95%,#00000012)}
+.b3 .face.back::before,.b3 .leaf.base.l .face::before{background:linear-gradient(270deg,#00000030,#0000 7%,#0000 95%,#00000012)}
+.b3 .pgc{position:absolute;top:0;bottom:0;left:0}
+.b3 .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
+.b3 .strip{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transform-origin:0 50%}
+.b3 .sf,.b3 .sb{position:absolute;inset:0;overflow:hidden;background:#fffdf6;color:#1d1a4d;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b3 .sb{transform:rotateY(180deg)}
+.b3 .cast{position:absolute;top:0;bottom:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#0000,#0006 50%,#0000);transform:translateZ(1px)}
+.b3 .blank{height:100%;background:#fffdf6}
+.b3 .fpi{padding:16px 20px 26px;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;position:relative}
+.b3 .pic{flex:none;height:30%;overflow:hidden;border-radius:14px;background:#e9f3fb}
+.b3 .pic>svg,.b3 .pic img{width:100%;height:100%;object-fit:cover}
+.b3 h2{font-size:20px;margin:2px 0;line-height:1.2}
+.b3 .text{flex:1;min-height:0;font-size:18px;line-height:1.55;overflow:hidden}
+.b3 .text:lang(ar){font-size:21px;line-height:1.75}
+.b3 .para{margin:0 0 6px;padding:1px 4px}
+.b3 .w{cursor:pointer}
+.b3 .deco{align-items:center;justify-content:center;text-align:center;gap:10px}
+.b3 .deco svg{width:42%;max-width:170px;height:auto}.b3 .deco p{margin:0;color:#6a6494;font-weight:700}
+.b3 .big-e{font-size:60px}
+.b3.tight .pic{height:19%}
 .fpn{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;color:#8a85b5}
 #toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;display:grid;gap:6px;justify-items:center;pointer-events:none;width:max-content;max-width:92vw}
 #toast div{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;animation:tin .3s;text-align:center}
@@ -247,9 +275,9 @@ const LANGS=['ar','fr','en'];
 const LN={ar:'العربية',fr:'Français',en:'English'};
 const LE={ar:'Arabic',fr:'French',en:'English'};
 const T={
-fr:{tabMake:'Créer mon histoire',tabFind:'Trouver une histoire',tabOwn:'J’ai mon histoire',topic:'De quoi parle ton histoire ?',topicPh:'des canards, un prince, un dragon…',makeBtn:'Créer mon histoire',findBtn:'Chercher',inLang:'En quelle langue ?',making:'Plume écrit ton histoire…',finding:'Je cherche des contes…',waitS:'Plume se repose un peu : ton histoire arrive dans {s} secondes…',readyMade:'Utiliser tout de suite une histoire toute prête',noFound:'Je n’ai rien trouvé avec ce mot. Voici d’autres contes, ou crée ton histoire !',fromWeb:'Contes d’Andersen (domaine public, Wikisource)',badTopic:'Choisis un autre sujet, plus gentil.',bookMode:'Livre',pageMode:'Pages',pics:'Images dessinées (internet)',src:'Source',created:'Histoire créée pour toi',sugg:['🦆 canards','👑 un prince','🐉 un dragon','🚀 l’espace','⚽ le foot','🐱 un chat','🏴‍☠️ des pirates','🦖 des dinosaures'],help:'Aide',helpT:'Bienvenue {n} ! Voici comment ça marche',h1:'Choisis une histoire',h1d:'Touche « Nouvelle histoire » : écris quelques mots (des canards, un prince…) pour en créer une, cherche un conte illustré sur le web, ou colle un texte, un PDF, une photo.',h2:'Choisis ta langue',h2d:'En haut du livre, touche العربية, Français ou English. Tu peux changer quand tu veux.',h3:'Écoute et tourne les pages',h3d:'Touche « Écouter » : la voix lit et tourne les pages toute seule. « Précédent » et « Suivant » pour reculer ou avancer.',h4:'Tourne les pages',h4d:'Touche « Livre » pour lire comme un vrai livre : glisse avec la souris ou le doigt. Touche un mot pour l’entendre et le traduire.',h5:'Réponds aux questions',h5d:'À la fin de chaque chapitre, des questions sur l’histoire te font gagner des XP et des badges.',letsgo:'C’est parti !',gvoice:'Voix Google en ligne (la plus claire)',gfail:'La voix en ligne ne marche pas ici, j’utilise celle de l’appareil.',howto:'Comment ça marche',qfirst:'Qu’est-ce qui arrive en premier dans ce chapitre ?',qlast:'Qu’est-ce qui arrive à la fin de ce chapitre ?',qtf:'Vrai ou faux ? D’après l’histoire :',qyes:'Vrai',qno:'Faux',qwho:'Qui est-ce ?',qwhat:'Quel mot de l’histoire manque ?',qreal:'Dans l’histoire :',qtitle:'Questions sur l’histoire',mail:'Ton e-mail (facultatif) : le traducteur gratuit traduit alors 10 fois plus chaque jour',quota:'Le traducteur gratuit a atteint sa limite du jour. Réessaie demain, ou ajoute un e-mail dans Réglages.',offline:'Pas de connexion internet pour traduire. Réessaie plus tard.',trw:'Traduire ce mot',missing:'Trouve le mot qui manque',prev:'Précédent',nextp:'Suivant',page:'Page',translating:'Plume traduit l’histoire…',readlang:'Lire et écouter en :',how:'Comment veux-tu la lire ?',quickT:'Lire tout de suite',quickD:'Le texte tel quel, avec la voix et des images. Pas besoin de Claude.',magicT:'Aventure magique',magicD:'Plume traduit, dessine, ajoute des mots trésors et un quiz.',textlang:'Langue du texte (je la devine toute seule)',finish:"J'ai fini ce chapitre",magic:'Ajouter la magie de Plume',magicP:'Envie d’un dessin, de mots trésors et d’un quiz pour ce chapitre ?',askw:'Que veut dire ce mot ?',novoice:'Pas de voix pour cette langue sur cet appareil. Va dans Réglages.',voices:'Voix',auto:'Automatique (la meilleure voix de l’appareil)',claudev:'Voix de Claude',voicehelp:'Pas de voix arabe ou française ? Sur Windows : Paramètres > Heure et langue > Langue, ajoute la langue avec sa voix. Sur Android : Paramètres > Synthèse vocale. Sur iPhone ou Mac : Accessibilité > Contenu énoncé > Voix.',none:'aucune voix trouvée sur cet appareil',test:'Tester',hi:'Salut',lvl:'Niveau',xp:'XP',streak:'jours de suite',words:'mots dans mon dico',books:'livres',lib:'Ma bibliothèque',new:'Nouvelle histoire',try:"Essayer l'histoire de Plume",dico:'Mon dico',play:'Défi mots',home:'Accueil',addT:'Donne-moi une histoire',paste:'Colle ou écris le texte',file:'Un fichier PDF ou TXT',photo:'Des photos de pages',readin:'Je veux la lire en',adapt:'Raconter plus simplement pour mon âge',tash:'Avec les harakat (pour l’arabe)',create:'Créer mon livre magique',rfile:'Je lis le fichier…',ocr:'Je lis les photos…',prep:'Plume prépare ton chapitre…',chap:'Chapitre',chaps:'chapitres',locked:"Termine d'abord le chapitre d'avant",readall:'Écouter',stop:'Stop',tr:'Traduire',kw:'Mots trésors',quiz:'Quiz',check:'Valider mes réponses',next:'Chapitre suivant',back:'Retour',addw:'Ajouter à mon dico',added:'Dans ton dico !',emptylib:"Ta bibliothèque est vide. Donne une histoire à Plume ou essaie la sienne !",needw:'Touche des mots dans tes histoires et ajoute au moins 4 mots à ton dico pour jouer.',good:'Bravo !',bad:'Presque !',done:'Chapitre terminé !',set:'Réglages',name:'Prénom',speed:'Vitesse de la voix',ui:"Langue de l'appli",save:'Enregistrer',nomagic:"La magie de Plume marche seulement quand la page est ouverte sur claude.ai.",err:"Oups, ça n'a pas marché. Réessaie.",tap:'Touche un mot pour découvrir ce qu’il veut dire.',del:'Supprimer',sure:'Sûr ? Touche encore',badges:'Mes badges',meaning:'Sens',ex:'Exemple',trick:'Astuce',ph:'Colle ici une histoire, un chapitre de livre, une fable…',wait:'Plume reprend son souffle, réessaie dans un instant.',which:'Que veut dire…',finished:'Livre terminé ! Tu es un vrai lecteur.',close:'Fermer',nothing:"Il me faut un peu plus de texte.",tooBig:'C’est long ! Je lis les 20 premières pages scannées.',score:'Score',start:'Jouer',ready:'Texte prêt : vérifie-le, puis crée ton livre.',all:'Réponds à toutes les questions.',heroP:"Donne-moi n'importe quelle histoire : je la transforme en aventure illustrée à lire en arabe, en français ou en anglais.",nophoto:'Les photos ne marchent pas ici, colle plutôt le texte.',lvup:'Niveau supérieur !',newb:'Nouveau badge :',again:'Réessayer',round:'Question',playagain:'Rejouer',fun:['Plume taille son crayon…','Plume dessine ton image…','Plume cherche des mots trésors…','Plume prépare un quiz malin…','Plume tourne les pages…']},
-en:{tabMake:'Create my story',tabFind:'Find a story',tabOwn:'I have my story',topic:'What is your story about?',topicPh:'ducks, a prince, a dragon…',makeBtn:'Create my story',findBtn:'Search',inLang:'In which language?',making:'Feather is writing your story…',finding:'Looking for tales…',waitS:'Feather is resting a bit: your story arrives in {s} seconds…',readyMade:'Use a ready-made story right now',noFound:'Nothing found with that word. Here are other tales, or create your story!',fromWeb:'Andersen’s tales (public domain, Wikisource)',badTopic:'Choose another, kinder topic.',bookMode:'Book',pageMode:'Pages',pics:'Drawn pictures (internet)',src:'Source',created:'Story created for you',sugg:['🦆 ducks','👑 a prince','🐉 a dragon','🚀 space','⚽ football','🐱 a cat','🏴‍☠️ pirates','🦖 dinosaurs'],help:'Help',helpT:'Welcome {n}! Here is how it works',h1:'Pick a story',h1d:'Tap “New story”: type a few words (ducks, a prince…) to create one, find an illustrated tale on the web, or paste a text, a PDF or a photo.',h2:'Choose your language',h2d:'At the top of the book, tap العربية, Français or English. You can switch whenever you like.',h3:'Listen and turn the pages',h3d:'Tap “Listen”: the voice reads and turns the pages by itself. “Previous” and “Next” to go back or forward.',h4:'Turn the pages',h4d:'Tap “Book” to read like a real book: slide with the mouse or your finger. Tap a word to hear and translate it.',h5:'Answer the questions',h5d:'At the end of each chapter, questions about the story earn you XP and badges.',letsgo:'Let’s go!',gvoice:'Google online voice (clearest)',gfail:'The online voice does not work here, using the device voice.',howto:'How it works',qfirst:'What happens first in this chapter?',qlast:'What happens at the end of this chapter?',qtf:'True or false? In the story:',qyes:'True',qno:'False',qwho:'Who is it?',qwhat:'Which word from the story is missing?',qreal:'In the story:',qtitle:'Questions about the story',mail:'Your email (optional): the free translator then translates 10 times more each day',quota:'The free translator reached its daily limit. Try again tomorrow, or add an email in Settings.',offline:'No internet connection to translate. Try again later.',trw:'Translate this word',missing:'Find the missing word',prev:'Previous',nextp:'Next',page:'Page',translating:'Translating the story…',readlang:'Read and listen in:',how:'How do you want to read it?',quickT:'Read right now',quickD:'The text as it is, with voice and pictures. No Claude needed.',magicT:'Magic adventure',magicD:'Feather translates, draws, adds treasure words and a quiz.',textlang:'Language of the text (I guess it myself)',finish:'I finished this chapter',magic:"Add Feather's magic",magicP:'Want a drawing, treasure words and a quiz for this chapter?',askw:'What does this word mean?',novoice:'No voice for this language on this device. Check Settings.',voices:'Voices',auto:"Automatic (the device's best voice)",claudev:"Claude's voice",voicehelp:'No Arabic or French voice? On Windows: Settings > Time & language > Language, add the language with its voice. On Android: Settings > Text-to-speech. On iPhone or Mac: Accessibility > Spoken content > Voices.',none:'no voice found on this device',test:'Test',hi:'Hi',lvl:'Level',xp:'XP',streak:'days in a row',words:'words in my dictionary',books:'books',lib:'My library',new:'New story',try:"Try Feather's story",dico:'My dictionary',play:'Word challenge',home:'Home',addT:'Give me a story',paste:'Paste or type the text',file:'A PDF or TXT file',photo:'Photos of pages',readin:'I want to read it in',adapt:'Tell it more simply for my age',tash:'With harakat (for Arabic)',create:'Make my magic book',rfile:'Reading the file…',ocr:'Feather is reading the photos…',prep:'Feather is preparing your chapter…',chap:'Chapter',chaps:'chapters',locked:'Finish the chapter before first',readall:'Listen',stop:'Stop',tr:'Translate',kw:'Treasure words',quiz:'Quiz',check:'Check my answers',next:'Next chapter',back:'Back',addw:'Add to my dictionary',added:'In your dictionary!',emptylib:"Your library is empty. Give Feather a story or try hers!",needw:'Tap words in your stories and add at least 4 to your dictionary to play.',good:'Well done!',bad:'Almost!',done:'Chapter complete!',set:'Settings',name:'Name',speed:'Voice speed',ui:'App language',save:'Save',nomagic:"Feather's magic only works when this page is open on claude.ai.",err:"Oops, that didn't work. Try again.",tap:'Tap a word to find out what it means.',del:'Delete',sure:'Sure? Tap again',badges:'My badges',meaning:'Meaning',ex:'Example',trick:'Trick',ph:'Paste a story, a book chapter, a fable…',wait:'Feather is catching her breath, try again in a moment.',which:'What does it mean…',finished:'Book finished! You are a real reader.',close:'Close',nothing:'I need a bit more text.',tooBig:"It's long! I'll read the first 20 scanned pages.",score:'Score',start:'Play',ready:'Text ready: check it, then make your book.',all:'Answer every question.',heroP:'Give me any story: I turn it into an illustrated adventure to read in Arabic, French or English.',nophoto:"Photos don't work here, paste the text instead.",lvup:'Level up!',newb:'New badge:',again:'Try again',round:'Question',playagain:'Play again',fun:['Feather is sharpening her pencil…','Feather is drawing your picture…','Feather is hunting treasure words…','Feather is writing a clever quiz…','Feather is turning the pages…']},
-ar:{tabMake:'اصنع قصتي',tabFind:'ابحث عن قصة',tabOwn:'عندي قصتي',topic:'عن ماذا تتحدث قصتك؟',topicPh:'بطّ، أمير، تنّين…',makeBtn:'اصنع قصتي',findBtn:'ابحث',inLang:'بأي لغة؟',making:'ريشة تكتب قصتك…',finding:'أبحث عن حكايات…',waitS:'ريشة تستريح قليلًا: قصتك تصل بعد {s} ثانية…',readyMade:'استخدم قصة جاهزة الآن',noFound:'لم أجد شيئًا بهذه الكلمة. إليك حكايات أخرى، أو اصنع قصتك!',fromWeb:'حكايات أندرسن (ملك عام، ويكي مصدر)',badTopic:'اختر موضوعًا آخر ألطف.',bookMode:'كتاب',pageMode:'صفحات',pics:'صور مرسومة (إنترنت)',src:'المصدر',created:'قصة صُنعت لك',sugg:['🦆 البط','👑 أمير','🐉 تنين','🚀 الفضاء','⚽ كرة القدم','🐱 قطة','🏴‍☠️ قراصنة','🦖 ديناصورات'],help:'مساعدة',helpT:'أهلًا {n}! هكذا يعمل التطبيق',h1:'اختر قصة',h1d:'المس «قصة جديدة»: اكتب بضع كلمات (بطّ، أمير…) لتأليف قصة، أو ابحث عن حكاية مصوّرة على الإنترنت، أو الصق نصًا أو ملف PDF أو صورة.',h2:'اختر لغتك',h2d:'في أعلى الكتاب، المس العربية أو Français أو English. يمكنك التغيير متى شئت.',h3:'استمع وقلّب الصفحات',h3d:'المس «استمع»: الصوت يقرأ ويقلّب الصفحات وحده. «السابق» و«التالي» للرجوع أو التقدّم.',h4:'قلّب الصفحات',h4d:'المس «كتاب» لتقرأ كأنه كتاب حقيقي: اسحب بالفأرة أو بإصبعك. المس كلمة لتسمعها وتترجمها.',h5:'أجب عن الأسئلة',h5d:'في نهاية كل فصل، أسئلة عن القصة تربحك نقاطًا وأوسمة.',letsgo:'هيا بنا!',gvoice:'صوت Google عبر الإنترنت (الأوضح)',gfail:'الصوت عبر الإنترنت لا يعمل هنا، سأستخدم صوت الجهاز.',howto:'كيف يعمل',qfirst:'ماذا حدث أولًا في هذا الفصل؟',qlast:'ماذا حدث في نهاية هذا الفصل؟',qtf:'صح أم خطأ؟ حسب القصة:',qyes:'صح',qno:'خطأ',qwho:'من هو؟',qwhat:'أي كلمة من القصة ناقصة؟',qreal:'في القصة:',qtitle:'أسئلة عن القصة',mail:'بريدك الإلكتروني (اختياري): يترجم المترجم المجاني عندها ١٠ أضعاف كل يوم',quota:'وصل المترجم المجاني إلى حدّه اليومي. حاول غدًا أو أضف بريدًا في الإعدادات.',offline:'لا يوجد اتصال بالإنترنت للترجمة. حاول لاحقًا.',trw:'ترجم هذه الكلمة',missing:'جد الكلمة الناقصة',prev:'السابق',nextp:'التالي',page:'صفحة',translating:'ريشة تترجم القصة…',readlang:'اقرأ واستمع بـ:',how:'كيف تريد أن تقرأها؟',quickT:'اقرأ الآن',quickD:'النص كما هو، مع الصوت والصور. لا حاجة إلى Claude.',magicT:'مغامرة سحرية',magicD:'ريشة تترجم وترسم وتضيف كلمات الكنز واختبارًا.',textlang:'لغة النص (أخمّنها بنفسي)',finish:'أنهيت هذا الفصل',magic:'أضف سحر ريشة',magicP:'هل تريد رسمًا وكلمات كنز واختبارًا لهذا الفصل؟',askw:'ماذا تعني هذه الكلمة؟',novoice:'لا يوجد صوت لهذه اللغة على هذا الجهاز. افتح الإعدادات.',voices:'الأصوات',auto:'تلقائي (أفضل صوت في الجهاز)',claudev:'صوت Claude',voicehelp:'لا يوجد صوت عربي أو فرنسي؟ على ويندوز: الإعدادات > الوقت واللغة > اللغة، وأضف اللغة مع صوتها. على أندرويد: الإعدادات > تحويل النص إلى كلام. على آيفون أو ماك: تسهيلات الاستخدام > المحتوى المنطوق > الأصوات.',none:'لا يوجد صوت على هذا الجهاز',test:'جرّب',hi:'مرحبًا',lvl:'المستوى',xp:'نقاط',streak:'أيام متتالية',words:'كلمات في قاموسي',books:'كتب',lib:'مكتبتي',new:'قصة جديدة',try:'جرّب قصة ريشة',dico:'قاموسي',play:'تحدّي الكلمات',home:'الرئيسية',addT:'أعطني قصة',paste:'الصق النص أو اكتبه',file:'ملف PDF أو TXT',photo:'صور للصفحات',readin:'أريد أن أقرأها بـ',adapt:'احكِها بطريقة أبسط تناسب عمري',tash:'مع التشكيل (للعربية)',create:'اصنع كتابي السحري',rfile:'أقرأ الملف…',ocr:'ريشة تقرأ الصور…',prep:'ريشة تجهّز فصلك…',chap:'الفصل',chaps:'فصول',locked:'أنهِ الفصل السابق أولًا',readall:'استمع',stop:'توقّف',tr:'ترجم',kw:'كلمات الكنز',quiz:'اختبار',check:'تحقّق من إجاباتي',next:'الفصل التالي',back:'رجوع',addw:'أضف إلى قاموسي',added:'في قاموسك!',emptylib:'مكتبتك فارغة. أعطِ ريشة قصة أو جرّب قصتها!',needw:'المس كلمات في قصصك وأضف ٤ كلمات على الأقل إلى قاموسك لتلعب.',good:'أحسنت!',bad:'قريب جدًا!',done:'انتهى الفصل!',set:'الإعدادات',name:'الاسم',speed:'سرعة الصوت',ui:'لغة التطبيق',save:'حفظ',nomagic:'سحر ريشة يعمل فقط عندما تُفتح الصفحة على claude.ai.',err:'عذرًا، لم ينجح ذلك. حاول مرة أخرى.',tap:'المس أي كلمة لتعرف معناها.',del:'حذف',sure:'متأكد؟ المس مرة أخرى',badges:'أوسمتي',meaning:'المعنى',ex:'مثال',trick:'حيلة للتذكّر',ph:'الصق هنا قصة أو فصلًا من كتاب أو حكاية…',wait:'ريشة تأخذ نفسًا، حاول بعد قليل.',which:'ماذا تعني…',finished:'أنهيت الكتاب! أنت قارئ حقيقي.',close:'إغلاق',nothing:'أحتاج إلى نص أطول قليلًا.',tooBig:'إنه طويل! سأقرأ أول ٢٠ صفحة مصوّرة.',score:'النتيجة',start:'العب',ready:'النص جاهز: راجعه ثم اصنع كتابك.',all:'أجب عن كل الأسئلة.',heroP:'أعطني أي قصة: أحوّلها إلى مغامرة مصوّرة تقرؤها بالعربية أو الفرنسية أو الإنجليزية.',nophoto:'الصور لا تعمل هنا، الصق النص بدلًا منها.',lvup:'مستوى جديد!',newb:'وسام جديد:',again:'حاول مجددًا',round:'سؤال',playagain:'العب مجددًا',fun:['ريشة تبري قلمها…','ريشة ترسم صورتك…','ريشة تبحث عن كلمات الكنز…','ريشة تكتب اختبارًا ذكيًا…','ريشة تقلّب الصفحات…']}
+fr:{tabMake:'Créer mon histoire',tabFind:'Trouver une histoire',tabOwn:'J’ai mon histoire',topic:'De quoi parle ton histoire ?',topicPh:'des canards, un prince, un dragon…',makeBtn:'Créer mon histoire',findBtn:'Chercher',inLang:'En quelle langue ?',making:'Plume écrit ton histoire…',finding:'Je cherche des contes…',waitS:'Plume se repose un peu : ton histoire arrive dans {s} secondes…',readyMade:'Utiliser tout de suite une histoire toute prête',noFound:'Je n’ai rien trouvé avec ce mot. Voici d’autres contes, ou crée ton histoire !',fromWeb:'Contes d’Andersen (domaine public, Wikisource)',badTopic:'Choisis un autre sujet, plus gentil.',bookMode:'Livre',pageMode:'Pages',bookEnd:'Fin du chapitre !',bookEndD:'Touche « Suivant » pour les questions.',pics:'Images dessinées (internet)',src:'Source',created:'Histoire créée pour toi',sugg:['🦆 canards','👑 un prince','🐉 un dragon','🚀 l’espace','⚽ le foot','🐱 un chat','🏴‍☠️ des pirates','🦖 des dinosaures'],help:'Aide',helpT:'Bienvenue {n} ! Voici comment ça marche',h1:'Choisis une histoire',h1d:'Touche « Nouvelle histoire » : écris quelques mots (des canards, un prince…) pour en créer une, cherche un conte illustré sur le web, ou colle un texte, un PDF, une photo.',h2:'Choisis ta langue',h2d:'En haut du livre, touche العربية, Français ou English. Tu peux changer quand tu veux.',h3:'Écoute et tourne les pages',h3d:'Touche « Écouter » : la voix lit et tourne les pages toute seule. « Précédent » et « Suivant » pour reculer ou avancer.',h4:'Tourne les pages',h4d:'Touche « Livre » pour lire comme un vrai livre : glisse avec la souris ou le doigt. Touche un mot pour l’entendre et le traduire.',h5:'Réponds aux questions',h5d:'À la fin de chaque chapitre, des questions sur l’histoire te font gagner des XP et des badges.',letsgo:'C’est parti !',gvoice:'Voix Google en ligne (la plus claire)',gfail:'La voix en ligne ne marche pas ici, j’utilise celle de l’appareil.',howto:'Comment ça marche',qfirst:'Qu’est-ce qui arrive en premier dans ce chapitre ?',qlast:'Qu’est-ce qui arrive à la fin de ce chapitre ?',qtf:'Vrai ou faux ? D’après l’histoire :',qyes:'Vrai',qno:'Faux',qwho:'Qui est-ce ?',qwhat:'Quel mot de l’histoire manque ?',qreal:'Dans l’histoire :',qtitle:'Questions sur l’histoire',mail:'Ton e-mail (facultatif) : le traducteur gratuit traduit alors 10 fois plus chaque jour',quota:'Le traducteur gratuit a atteint sa limite du jour. Réessaie demain, ou ajoute un e-mail dans Réglages.',offline:'Pas de connexion internet pour traduire. Réessaie plus tard.',trw:'Traduire ce mot',missing:'Trouve le mot qui manque',prev:'Précédent',nextp:'Suivant',page:'Page',translating:'Plume traduit l’histoire…',readlang:'Lire et écouter en :',how:'Comment veux-tu la lire ?',quickT:'Lire tout de suite',quickD:'Le texte tel quel, avec la voix et des images. Pas besoin de Claude.',magicT:'Aventure magique',magicD:'Plume traduit, dessine, ajoute des mots trésors et un quiz.',textlang:'Langue du texte (je la devine toute seule)',finish:"J'ai fini ce chapitre",magic:'Ajouter la magie de Plume',magicP:'Envie d’un dessin, de mots trésors et d’un quiz pour ce chapitre ?',askw:'Que veut dire ce mot ?',novoice:'Pas de voix pour cette langue sur cet appareil. Va dans Réglages.',voices:'Voix',auto:'Automatique (la meilleure voix de l’appareil)',claudev:'Voix de Claude',voicehelp:'Pas de voix arabe ou française ? Sur Windows : Paramètres > Heure et langue > Langue, ajoute la langue avec sa voix. Sur Android : Paramètres > Synthèse vocale. Sur iPhone ou Mac : Accessibilité > Contenu énoncé > Voix.',none:'aucune voix trouvée sur cet appareil',test:'Tester',hi:'Salut',lvl:'Niveau',xp:'XP',streak:'jours de suite',words:'mots dans mon dico',books:'livres',lib:'Ma bibliothèque',new:'Nouvelle histoire',try:"Essayer l'histoire de Plume",dico:'Mon dico',play:'Défi mots',home:'Accueil',addT:'Donne-moi une histoire',paste:'Colle ou écris le texte',file:'Un fichier PDF ou TXT',photo:'Des photos de pages',readin:'Je veux la lire en',adapt:'Raconter plus simplement pour mon âge',tash:'Avec les harakat (pour l’arabe)',create:'Créer mon livre magique',rfile:'Je lis le fichier…',ocr:'Je lis les photos…',prep:'Plume prépare ton chapitre…',chap:'Chapitre',chaps:'chapitres',locked:"Termine d'abord le chapitre d'avant",readall:'Écouter',stop:'Stop',tr:'Traduire',kw:'Mots trésors',quiz:'Quiz',check:'Valider mes réponses',next:'Chapitre suivant',back:'Retour',addw:'Ajouter à mon dico',added:'Dans ton dico !',emptylib:"Ta bibliothèque est vide. Donne une histoire à Plume ou essaie la sienne !",needw:'Touche des mots dans tes histoires et ajoute au moins 4 mots à ton dico pour jouer.',good:'Bravo !',bad:'Presque !',done:'Chapitre terminé !',set:'Réglages',name:'Prénom',speed:'Vitesse de la voix',ui:"Langue de l'appli",save:'Enregistrer',nomagic:"La magie de Plume marche seulement quand la page est ouverte sur claude.ai.",err:"Oups, ça n'a pas marché. Réessaie.",tap:'Touche un mot pour découvrir ce qu’il veut dire.',del:'Supprimer',sure:'Sûr ? Touche encore',badges:'Mes badges',meaning:'Sens',ex:'Exemple',trick:'Astuce',ph:'Colle ici une histoire, un chapitre de livre, une fable…',wait:'Plume reprend son souffle, réessaie dans un instant.',which:'Que veut dire…',finished:'Livre terminé ! Tu es un vrai lecteur.',close:'Fermer',nothing:"Il me faut un peu plus de texte.",tooBig:'C’est long ! Je lis les 20 premières pages scannées.',score:'Score',start:'Jouer',ready:'Texte prêt : vérifie-le, puis crée ton livre.',all:'Réponds à toutes les questions.',heroP:"Donne-moi n'importe quelle histoire : je la transforme en aventure illustrée à lire en arabe, en français ou en anglais.",nophoto:'Les photos ne marchent pas ici, colle plutôt le texte.',lvup:'Niveau supérieur !',newb:'Nouveau badge :',again:'Réessayer',round:'Question',playagain:'Rejouer',fun:['Plume taille son crayon…','Plume dessine ton image…','Plume cherche des mots trésors…','Plume prépare un quiz malin…','Plume tourne les pages…']},
+en:{tabMake:'Create my story',tabFind:'Find a story',tabOwn:'I have my story',topic:'What is your story about?',topicPh:'ducks, a prince, a dragon…',makeBtn:'Create my story',findBtn:'Search',inLang:'In which language?',making:'Feather is writing your story…',finding:'Looking for tales…',waitS:'Feather is resting a bit: your story arrives in {s} seconds…',readyMade:'Use a ready-made story right now',noFound:'Nothing found with that word. Here are other tales, or create your story!',fromWeb:'Andersen’s tales (public domain, Wikisource)',badTopic:'Choose another, kinder topic.',bookMode:'Book',pageMode:'Pages',bookEnd:'End of the chapter!',bookEndD:'Tap “Next” for the questions.',pics:'Drawn pictures (internet)',src:'Source',created:'Story created for you',sugg:['🦆 ducks','👑 a prince','🐉 a dragon','🚀 space','⚽ football','🐱 a cat','🏴‍☠️ pirates','🦖 dinosaurs'],help:'Help',helpT:'Welcome {n}! Here is how it works',h1:'Pick a story',h1d:'Tap “New story”: type a few words (ducks, a prince…) to create one, find an illustrated tale on the web, or paste a text, a PDF or a photo.',h2:'Choose your language',h2d:'At the top of the book, tap العربية, Français or English. You can switch whenever you like.',h3:'Listen and turn the pages',h3d:'Tap “Listen”: the voice reads and turns the pages by itself. “Previous” and “Next” to go back or forward.',h4:'Turn the pages',h4d:'Tap “Book” to read like a real book: slide with the mouse or your finger. Tap a word to hear and translate it.',h5:'Answer the questions',h5d:'At the end of each chapter, questions about the story earn you XP and badges.',letsgo:'Let’s go!',gvoice:'Google online voice (clearest)',gfail:'The online voice does not work here, using the device voice.',howto:'How it works',qfirst:'What happens first in this chapter?',qlast:'What happens at the end of this chapter?',qtf:'True or false? In the story:',qyes:'True',qno:'False',qwho:'Who is it?',qwhat:'Which word from the story is missing?',qreal:'In the story:',qtitle:'Questions about the story',mail:'Your email (optional): the free translator then translates 10 times more each day',quota:'The free translator reached its daily limit. Try again tomorrow, or add an email in Settings.',offline:'No internet connection to translate. Try again later.',trw:'Translate this word',missing:'Find the missing word',prev:'Previous',nextp:'Next',page:'Page',translating:'Translating the story…',readlang:'Read and listen in:',how:'How do you want to read it?',quickT:'Read right now',quickD:'The text as it is, with voice and pictures. No Claude needed.',magicT:'Magic adventure',magicD:'Feather translates, draws, adds treasure words and a quiz.',textlang:'Language of the text (I guess it myself)',finish:'I finished this chapter',magic:"Add Feather's magic",magicP:'Want a drawing, treasure words and a quiz for this chapter?',askw:'What does this word mean?',novoice:'No voice for this language on this device. Check Settings.',voices:'Voices',auto:"Automatic (the device's best voice)",claudev:"Claude's voice",voicehelp:'No Arabic or French voice? On Windows: Settings > Time & language > Language, add the language with its voice. On Android: Settings > Text-to-speech. On iPhone or Mac: Accessibility > Spoken content > Voices.',none:'no voice found on this device',test:'Test',hi:'Hi',lvl:'Level',xp:'XP',streak:'days in a row',words:'words in my dictionary',books:'books',lib:'My library',new:'New story',try:"Try Feather's story",dico:'My dictionary',play:'Word challenge',home:'Home',addT:'Give me a story',paste:'Paste or type the text',file:'A PDF or TXT file',photo:'Photos of pages',readin:'I want to read it in',adapt:'Tell it more simply for my age',tash:'With harakat (for Arabic)',create:'Make my magic book',rfile:'Reading the file…',ocr:'Feather is reading the photos…',prep:'Feather is preparing your chapter…',chap:'Chapter',chaps:'chapters',locked:'Finish the chapter before first',readall:'Listen',stop:'Stop',tr:'Translate',kw:'Treasure words',quiz:'Quiz',check:'Check my answers',next:'Next chapter',back:'Back',addw:'Add to my dictionary',added:'In your dictionary!',emptylib:"Your library is empty. Give Feather a story or try hers!",needw:'Tap words in your stories and add at least 4 to your dictionary to play.',good:'Well done!',bad:'Almost!',done:'Chapter complete!',set:'Settings',name:'Name',speed:'Voice speed',ui:'App language',save:'Save',nomagic:"Feather's magic only works when this page is open on claude.ai.",err:"Oops, that didn't work. Try again.",tap:'Tap a word to find out what it means.',del:'Delete',sure:'Sure? Tap again',badges:'My badges',meaning:'Meaning',ex:'Example',trick:'Trick',ph:'Paste a story, a book chapter, a fable…',wait:'Feather is catching her breath, try again in a moment.',which:'What does it mean…',finished:'Book finished! You are a real reader.',close:'Close',nothing:'I need a bit more text.',tooBig:"It's long! I'll read the first 20 scanned pages.",score:'Score',start:'Play',ready:'Text ready: check it, then make your book.',all:'Answer every question.',heroP:'Give me any story: I turn it into an illustrated adventure to read in Arabic, French or English.',nophoto:"Photos don't work here, paste the text instead.",lvup:'Level up!',newb:'New badge:',again:'Try again',round:'Question',playagain:'Play again',fun:['Feather is sharpening her pencil…','Feather is drawing your picture…','Feather is hunting treasure words…','Feather is writing a clever quiz…','Feather is turning the pages…']},
+ar:{tabMake:'اصنع قصتي',tabFind:'ابحث عن قصة',tabOwn:'عندي قصتي',topic:'عن ماذا تتحدث قصتك؟',topicPh:'بطّ، أمير، تنّين…',makeBtn:'اصنع قصتي',findBtn:'ابحث',inLang:'بأي لغة؟',making:'ريشة تكتب قصتك…',finding:'أبحث عن حكايات…',waitS:'ريشة تستريح قليلًا: قصتك تصل بعد {s} ثانية…',readyMade:'استخدم قصة جاهزة الآن',noFound:'لم أجد شيئًا بهذه الكلمة. إليك حكايات أخرى، أو اصنع قصتك!',fromWeb:'حكايات أندرسن (ملك عام، ويكي مصدر)',badTopic:'اختر موضوعًا آخر ألطف.',bookMode:'كتاب',pageMode:'صفحات',bookEnd:'نهاية الفصل!',bookEndD:'المس «التالي» للأسئلة.',pics:'صور مرسومة (إنترنت)',src:'المصدر',created:'قصة صُنعت لك',sugg:['🦆 البط','👑 أمير','🐉 تنين','🚀 الفضاء','⚽ كرة القدم','🐱 قطة','🏴‍☠️ قراصنة','🦖 ديناصورات'],help:'مساعدة',helpT:'أهلًا {n}! هكذا يعمل التطبيق',h1:'اختر قصة',h1d:'المس «قصة جديدة»: اكتب بضع كلمات (بطّ، أمير…) لتأليف قصة، أو ابحث عن حكاية مصوّرة على الإنترنت، أو الصق نصًا أو ملف PDF أو صورة.',h2:'اختر لغتك',h2d:'في أعلى الكتاب، المس العربية أو Français أو English. يمكنك التغيير متى شئت.',h3:'استمع وقلّب الصفحات',h3d:'المس «استمع»: الصوت يقرأ ويقلّب الصفحات وحده. «السابق» و«التالي» للرجوع أو التقدّم.',h4:'قلّب الصفحات',h4d:'المس «كتاب» لتقرأ كأنه كتاب حقيقي: اسحب بالفأرة أو بإصبعك. المس كلمة لتسمعها وتترجمها.',h5:'أجب عن الأسئلة',h5d:'في نهاية كل فصل، أسئلة عن القصة تربحك نقاطًا وأوسمة.',letsgo:'هيا بنا!',gvoice:'صوت Google عبر الإنترنت (الأوضح)',gfail:'الصوت عبر الإنترنت لا يعمل هنا، سأستخدم صوت الجهاز.',howto:'كيف يعمل',qfirst:'ماذا حدث أولًا في هذا الفصل؟',qlast:'ماذا حدث في نهاية هذا الفصل؟',qtf:'صح أم خطأ؟ حسب القصة:',qyes:'صح',qno:'خطأ',qwho:'من هو؟',qwhat:'أي كلمة من القصة ناقصة؟',qreal:'في القصة:',qtitle:'أسئلة عن القصة',mail:'بريدك الإلكتروني (اختياري): يترجم المترجم المجاني عندها ١٠ أضعاف كل يوم',quota:'وصل المترجم المجاني إلى حدّه اليومي. حاول غدًا أو أضف بريدًا في الإعدادات.',offline:'لا يوجد اتصال بالإنترنت للترجمة. حاول لاحقًا.',trw:'ترجم هذه الكلمة',missing:'جد الكلمة الناقصة',prev:'السابق',nextp:'التالي',page:'صفحة',translating:'ريشة تترجم القصة…',readlang:'اقرأ واستمع بـ:',how:'كيف تريد أن تقرأها؟',quickT:'اقرأ الآن',quickD:'النص كما هو، مع الصوت والصور. لا حاجة إلى Claude.',magicT:'مغامرة سحرية',magicD:'ريشة تترجم وترسم وتضيف كلمات الكنز واختبارًا.',textlang:'لغة النص (أخمّنها بنفسي)',finish:'أنهيت هذا الفصل',magic:'أضف سحر ريشة',magicP:'هل تريد رسمًا وكلمات كنز واختبارًا لهذا الفصل؟',askw:'ماذا تعني هذه الكلمة؟',novoice:'لا يوجد صوت لهذه اللغة على هذا الجهاز. افتح الإعدادات.',voices:'الأصوات',auto:'تلقائي (أفضل صوت في الجهاز)',claudev:'صوت Claude',voicehelp:'لا يوجد صوت عربي أو فرنسي؟ على ويندوز: الإعدادات > الوقت واللغة > اللغة، وأضف اللغة مع صوتها. على أندرويد: الإعدادات > تحويل النص إلى كلام. على آيفون أو ماك: تسهيلات الاستخدام > المحتوى المنطوق > الأصوات.',none:'لا يوجد صوت على هذا الجهاز',test:'جرّب',hi:'مرحبًا',lvl:'المستوى',xp:'نقاط',streak:'أيام متتالية',words:'كلمات في قاموسي',books:'كتب',lib:'مكتبتي',new:'قصة جديدة',try:'جرّب قصة ريشة',dico:'قاموسي',play:'تحدّي الكلمات',home:'الرئيسية',addT:'أعطني قصة',paste:'الصق النص أو اكتبه',file:'ملف PDF أو TXT',photo:'صور للصفحات',readin:'أريد أن أقرأها بـ',adapt:'احكِها بطريقة أبسط تناسب عمري',tash:'مع التشكيل (للعربية)',create:'اصنع كتابي السحري',rfile:'أقرأ الملف…',ocr:'ريشة تقرأ الصور…',prep:'ريشة تجهّز فصلك…',chap:'الفصل',chaps:'فصول',locked:'أنهِ الفصل السابق أولًا',readall:'استمع',stop:'توقّف',tr:'ترجم',kw:'كلمات الكنز',quiz:'اختبار',check:'تحقّق من إجاباتي',next:'الفصل التالي',back:'رجوع',addw:'أضف إلى قاموسي',added:'في قاموسك!',emptylib:'مكتبتك فارغة. أعطِ ريشة قصة أو جرّب قصتها!',needw:'المس كلمات في قصصك وأضف ٤ كلمات على الأقل إلى قاموسك لتلعب.',good:'أحسنت!',bad:'قريب جدًا!',done:'انتهى الفصل!',set:'الإعدادات',name:'الاسم',speed:'سرعة الصوت',ui:'لغة التطبيق',save:'حفظ',nomagic:'سحر ريشة يعمل فقط عندما تُفتح الصفحة على claude.ai.',err:'عذرًا، لم ينجح ذلك. حاول مرة أخرى.',tap:'المس أي كلمة لتعرف معناها.',del:'حذف',sure:'متأكد؟ المس مرة أخرى',badges:'أوسمتي',meaning:'المعنى',ex:'مثال',trick:'حيلة للتذكّر',ph:'الصق هنا قصة أو فصلًا من كتاب أو حكاية…',wait:'ريشة تأخذ نفسًا، حاول بعد قليل.',which:'ماذا تعني…',finished:'أنهيت الكتاب! أنت قارئ حقيقي.',close:'إغلاق',nothing:'أحتاج إلى نص أطول قليلًا.',tooBig:'إنه طويل! سأقرأ أول ٢٠ صفحة مصوّرة.',score:'النتيجة',start:'العب',ready:'النص جاهز: راجعه ثم اصنع كتابك.',all:'أجب عن كل الأسئلة.',heroP:'أعطني أي قصة: أحوّلها إلى مغامرة مصوّرة تقرؤها بالعربية أو الفرنسية أو الإنجليزية.',nophoto:'الصور لا تعمل هنا، الصق النص بدلًا منها.',lvup:'مستوى جديد!',newb:'وسام جديد:',again:'حاول مجددًا',round:'سؤال',playagain:'العب مجددًا',fun:['ريشة تبري قلمها…','ريشة ترسم صورتك…','ريشة تبحث عن كلمات الكنز…','ريشة تكتب اختبارًا ذكيًا…','ريشة تقلّب الصفحات…']}
 };
 const MNAME={fr:'Plume',en:'Feather',ar:'ريشة'};
 const BADGES=[
@@ -491,10 +519,44 @@ async function mmOne(text,from,to){
     const tx=j&&j.responseData&&j.responseData.translatedText||'';if(+j.responseStatus===429||/MYMEMORY WARNING/i.test(tx))throw{code:'quota'};if(+j.responseStatus!==200)throw{code:'bad'};res.push(unent(tx))}
   return res.join(' ');
 }
-async function translate(texts,from,to){
+/* Translation: Chrome built-in → Google (free endpoint) → MyMemory. Every answer is checked: a result that is
+   empty, or still in the wrong alphabet (e.g. "long" asked in Arabic), is refused and the next service is tried. */
+const AR=/[؀-ۿ]/,LAT=/[A-Za-zÀ-ÿ]/;
+function trOk(src,out,from,to){
+  out=String(out||'').trim();if(!out)return false;if(from===to)return true;
+  const letters=/[\p{L}]/u.test(src);if(!letters)return true;
+  if(to==='ar')return AR.test(out);
+  if(from==='ar')return LAT.test(out)&&!AR.test(out.replace(/[^\p{L}]/gu,'').slice(0,3));
+  return!AR.test(out);
+}
+let chromeTr={};
+async function chromeOne(text,from,to){
+  if(!self.Translator)return null;const k=from+to;
+  if(!chromeTr[k])chromeTr[k]=(async()=>{const opt={sourceLanguage:from,targetLanguage:to};let av='no';
+    try{av=await Promise.race([Translator.availability(opt),new Promise(r=>setTimeout(()=>r('slow'),3000))])}catch(e){}
+    if(av==='available')return await Translator.create(opt).catch(()=>null);
+    if(av==='downloadable'||av==='downloading'){try{Translator.create(opt).catch(()=>{})}catch(e){}setTimeout(()=>{delete chromeTr[k]},20000)}
+    return null})();
+  const tr=await chromeTr[k];if(!tr)return null;try{return await tr.translate(text)}catch(e){return null}
+}
+async function gtOne(text,from,to){
+  const parts=[];let c='';for(const x of text.match(/[^.!?؟…]+[.!?؟…»"]*\s*/g)||[text]){if(c&&c.length+x.length>1400){parts.push(c);c=''}c+=x}if(c.trim())parts.push(c);
+  const res=[];for(const q of parts){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);let j;
+    try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+from+'&tl='+to+'&dt=t&q='+encodeURIComponent(q),{signal:ac.signal});if(!r.ok)return null;j=await r.json()}catch(e){return null}finally{clearTimeout(tm)}
+    if(!j||!Array.isArray(j[0]))return null;res.push(j[0].map(x=>x&&x[0]||'').join(''))}
+  return res.join(' ');
+}
+async function trOne(text,from,to,strict){
+  if(!text||!String(text).trim())return text||'';
+  let last=null,err=null;
+  const tries=[()=>chromeOne(text,from,to),()=>gtOne(text,from,to),()=>gtOne(text,'auto',to),()=>mmOne(text,from,to)];
+  for(const f of tries){let o=null;try{o=await f()}catch(e){err=e}if(o==null)continue;o=String(o).trim();if(trOk(text,o,from,to))return o;if(o)last=o}
+  if(strict||last==null)throw err||{code:'bad'};
+  return last;
+}
+async function translate(texts,from,to,strict){
   if(from===to)return texts.slice();
-  try{if(self.Translator){const opt={sourceLanguage:from,targetLanguage:to},av=await Promise.race([Translator.availability(opt),new Promise(r=>setTimeout(()=>r('slow'),3000))]);if(av==='downloadable'){try{Translator.create(opt).catch(()=>{})}catch(e){}}if(av==='available'){const tr=await Translator.create(opt);const out=[];for(const x of texts)out.push(x?await tr.translate(x):'');return out}}}catch(e){}
-  const out=[];for(const x of texts)out.push(x?await mmOne(x,from,to):'');return out;
+  const out=[];for(const x of texts)out.push(await trOne(x,from,to,strict));return out;
 }
 
 /* ---------- speech ---------- */
@@ -509,7 +571,7 @@ async function readPage(){
   reading=true;
   const ok=await speak(G[me].map(j=>({text:ps[j],id:'p'+j})),vl);
   if(ok&&reading&&cur.b===b&&cur.i===i&&cur.pg===me&&me+1<G.length){
-    if(cur.flip){const f=cur.flip,land=f.getOrientation&&f.getOrientation()==='landscape',k=f.getCurrentPageIndex();const visible=land&&(cur.rtl?(n2=>n2-1-(me+1))(cur.n)===k:me+1===k+1);cur.pg=me+1;if(!visible){flipGo(f,!cur.rtl);await new Promise(r=>setTimeout(r,900))}pager(cur.n+1);readPage();return}
+    if(cur.flip){const f=cur.flip;cur.pg=me+1;if(!f.visible(me+1))await f.next();if(!reading||cur.flip!==f)return;cur.pg=me+1;pager(G.length+1);readPage();return}
     cur.pg++;await renderChap();scrollTo({top:0});readPage()}
   else{reading=false;setTalk(false)}
 }
@@ -771,7 +833,8 @@ async function viewBook(b,i,pg){
 function wordsHtml(p,vs){return String(p).split(/(\s+)/).map(tok=>!tok||/^\s+$/.test(tok)?esc(tok):`<span class="w${vs.has(norm(tok))?' v':''}" data-act="word">${esc(tok)}</span>`).join('')}
 function groups(ps){const g=[];let c=[],n=0;ps.forEach((p,j)=>{if(c.length&&n+p.length>480){g.push(c);c=[];n=0}c.push(j);n+=p.length});if(c.length)g.push(c);return g}
 async function ensureTx(b,i,to){
-  const d=b.ch[i].data;d.tx=d.tx||{};if(d.tx[to])return d.tx[to];
+  const d=b.ch[i].data;d.tx=d.tx||{};const c=d.tx[to];
+  if(c&&c.ps&&c.ps.every((x,j)=>trOk(d.paragraphs[j],x,b.lang,to))&&trOk(d.title||'',c.title,b.lang,to))return c;
   const out=await translate([d.title||'',...d.paragraphs],b.lang,to);
   const o={title:String(out[0]||''),ps:d.paragraphs.map((_,j)=>String(out[j+1]||''))};
   d.tx[to]=o;save();return o;
@@ -804,34 +867,115 @@ async function renderChap(){
   <p class="hint">${t('tap')}</p>
   <div class="text" lang="${vl}" dir="${dir}">${idx.map(j=>`<div class="para" id="p${j}"><p>${d.quick?`<span class="emo" aria-hidden="true">${emojisIn(d.paragraphs[j]).slice(0,3).join('')}</span>`:''}${wordsHtml(ps[j]||'',vs)}</p></div>`).join('')}</div>`;
 }
-const PF='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
-function flipGo(f,fw){const S=f.getSettings(),o=S.disableFlipByClick;S.disableFlipByClick=false;try{fw?f.flipNext():f.flipPrev()}finally{S.disableFlipByClick=o}}
+/* ---------- 3D book (home-made, no library): cover, page thickness, pages that really bend ---------- */
+const NS=14;                       // strips used to bend a turning page
+function Book3D(host,o){
+  const G=o.pages.length,rtl=!!o.rtl,box=host.getBoundingClientRect();
+  const land=box.width>=640;
+  const H=Math.round(o.height),PW=Math.round(Math.min(land?(box.width-48)/2:box.width-28,H*(land?.78:.74)));
+  const W=land?PW*2:PW;
+  const content=k=>k<G?o.pages[k]:k===G&&land?o.endHtml:'';
+  const nLeaves=land?Math.ceil((G+1)/2):G,maxL=land?Math.floor(G/2):G-1;
+  const front=j=>land?content(2*j):o.pages[j],back=j=>land?content(2*j+1):'';
+  const Lof=pg=>land?(pg+1)>>1:pg;
+  let L=Math.max(0,Math.min(maxL,Lof(o.start||0))),busy=null,drag=null,dead=false;
+  const face=(html,cls)=>`<div class="face ${cls}"><div class="pgc" style="width:${PW}px">${html||'<div class="blank"></div>'}</div><i class="shade"></i></div>`;
+  host.innerHTML=`<div class="b3 ${rtl?'rtl':''} ${land?'land':'port'}" style="width:${W}px;height:${H}px;--pw:${PW}px"><div class="bk">
+    <div class="cover"></div><div class="edge el"></div><div class="edge er"></div>
+    ${land?`<div class="leaf base l">${face(o.insideHtml,'front')}</div>`:''}<div class="leaf base r">${face('','front')}</div>
+    ${Array.from({length:nLeaves},(_,j)=>`<div class="leaf pg" data-j="${j}">${face(front(j),'front')}${face(back(j),'back')}</div>`).join('')}
+    <i class="cast"></i></div></div>`;
+  const root=host.firstElementChild,bk=root.querySelector('.bk'),leaves=[...root.querySelectorAll('.leaf.pg')],cast=root.querySelector('.cast');
+  function place(){
+    leaves.forEach((el,j)=>{const turned=j<L;el.style.visibility=!land&&turned?'hidden':'';
+      const z=turned?-(L-1-j)*.6:-(j-L)*.6;el.style.transform=`translateZ(${z}px) rotateY(${turned?-180:0}deg)`;el.style.zIndex=turned?j:nLeaves*2-j;
+      el.inert=land?!(j===L||j===L-1):j!==L;});
+    const left=land?L:0,right=nLeaves-L;
+    root.style.setProperty('--tl',Math.min(14,left*2)+'px');root.style.setProperty('--tr',Math.min(14,right*2)+'px');
+  }
+  place();
+  // the bending page
+  function strips(j){
+    const sw=PW/NS,f=leaves[j].querySelector('.front .pgc').innerHTML,bh=leaves[j].querySelector('.back .pgc');const b=bh?bh.innerHTML:'';
+    let h='';for(let k=NS-1;k>=0;k--){h=`<div class="strip" style="width:${sw+.6}px;left:${k?sw:0}px"><div class="sf"><div class="pgc" style="width:${PW}px;left:${-k*sw}px">${f}</div><i class="shade"></i></div><div class="sb"><div class="pgc" style="width:${PW}px;left:${-(PW-(k+1)*sw)}px">${b||'<div class="blank"></div>'}</div><i class="shade"></i></div>${h}</div>`}
+    const el=document.createElement('div');el.className='leaf anim';el.innerHTML=h;el.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));bk.appendChild(el);
+    const list=[];let s=el.firstElementChild;while(s){list.push(s);s=s.querySelector(':scope>.strip')}
+    return{el,list};
+  }
+  function pose(a,t,dir){ // a: animation, t: 0 (flat right) → 1 (flat left)
+    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,A=-180*e,B=Math.sin(Math.PI*t)*(land?62:48)*dir;
+    let acc=0;a.list.forEach((s,k)=>{const th=k===0?A+B/2:-B*(2*k)/(NS*(NS-1));acc+=th;s.style.transform=`rotateY(${th}deg)`;
+      const sh=Math.abs(Math.sin(acc*Math.PI/180));s.children[0].lastElementChild.style.opacity=(.04+sh*.32).toFixed(3);s.children[1].lastElementChild.style.opacity=(.03+sh*.22).toFixed(3)});
+    a.el.style.transform='translateZ(2px)';
+    const p=Math.sin(Math.PI*t);cast.style.opacity=(p*.55).toFixed(3);cast.style.left=(land?(t<.5?PW:0):0)+'px';cast.style.width=PW+'px';
+  }
+  function begin(dir){ // dir +1 next, -1 prev
+    const j=dir>0?L:L-1;if(j<0||j>=nLeaves||(dir>0&&L>=maxL)||(dir<0&&L<=0))return null;
+    const a=strips(j);a.j=j;a.dir=dir;leaves[j].style.visibility='hidden';
+    if(dir>0&&j+1<nLeaves)leaves[j+1].style.visibility='';
+    root.classList.add('moving');return a;
+  }
+  function finish(a,done){
+    a.el.remove();root.classList.remove('moving');cast.style.opacity=0;
+    if(done){L+=a.dir}place();if(done&&o.onTurn)o.onTurn(firstVisible(),a.dir);
+  }
+  function animate(a,from,to,ms){return new Promise(res=>{const t0=performance.now();const step=now=>{if(dead)return res(false);const k=Math.min(1,(now-t0)/ms);pose(a,from+(to-from)*k,a.dir);if(k<1)requestAnimationFrame(step);else res(true)};requestAnimationFrame(step)})}
+  async function turn(dir){
+    if(busy)await busy;const a=begin(dir);if(!a)return false;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    busy=(async()=>{const f=dir>0?0:1,t=dir>0?1:0;await animate(a,f,t,reduce?1:760);finish(a,true)})();await busy;busy=null;return true;
+  }
+  const firstVisible=()=>land?Math.max(0,2*L-1):L;
+  // mouse / finger
+  const loc=e=>{const r=root.getBoundingClientRect();let x=e.clientX-r.left;if(rtl)x=r.width-x;return x};
+  root.addEventListener('pointerdown',e=>{if(busy||e.button>0)return;drag={x0:loc(e),id:e.pointerId,a:null,t:0,last:loc(e),v:0}});
+  root.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const x=loc(e),dx=x-drag.x0;
+    if(!drag.a){if(Math.abs(dx)<12)return;const dir=dx<0?1:-1;if(land&&((dir>0&&drag.x0<PW*.5)||(dir<0&&drag.x0>PW*1.5))){drag=null;return}
+      drag.a=begin(dir);if(!drag.a){drag=null;return}try{root.setPointerCapture(e.pointerId)}catch(_){}}
+    const span=land?2*PW:PW*1.4;let t=drag.a.dir>0?-dx/span:1-dx/span;drag.t=Math.max(0,Math.min(1,t));const now=performance.now();drag.v=(x-drag.last)/Math.max(8,now-(drag.tl||now-16));drag.tl=now;drag.last=x;pose(drag.a,drag.t,drag.a.dir)});
+  const up=async e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.a)return;
+    const fresh=performance.now()-(d.tl||0)<90,fl=fresh?d.v:0;const go=d.a.dir>0?(d.t>.3||fl<-.7):(d.t<.7||fl>.7);const to=go?(d.a.dir>0?1:0):(d.a.dir>0?0:1);
+    busy=(async()=>{await animate(d.a,d.t,to,Math.max(180,Math.abs(to-d.t)*700));finish(d.a,go)})();await busy;busy=null};
+  root.addEventListener('pointerup',up);root.addEventListener('pointercancel',up);
+  root.addEventListener('click',e=>{if(root.classList.contains('moving'))e.stopPropagation()},true);
+  return{
+    land,PW,H,
+    next:()=>turn(1),prev:()=>turn(-1),
+    canNext:()=>L<maxL,canPrev:()=>L>0,
+    visible:pg=>Lof(pg)===L,
+    first:firstVisible,
+    async goTo(pg){const T=Math.max(0,Math.min(maxL,Lof(pg)));while(!dead&&T!==L){if(!(await turn(T>L?1:-1)))break}},
+    destroy(){dead=true;host.innerHTML=''}
+  };
+}
 function killFlip(){if(cur&&cur.flip){try{cur.flip.destroy()}catch(e){}cur.flip=null}}
+function fitPages(htmls,W,H){
+  const m=document.createElement('div');m.className='b3';m.style.cssText=`position:fixed;left:-6000px;top:0;visibility:hidden`;
+  m.innerHTML=`<div class="face" style="position:relative;width:${W}px;height:${H}px"><div class="pgc" style="width:${W}px"></div></div>`;document.body.appendChild(m);
+  const pc=m.querySelector('.pgc');
+  const best=min=>{let mn=99,okAll=true;for(const h of htmls){pc.innerHTML=h;const tx=pc.querySelector('.text');if(!tx)continue;let fs=parseFloat(getComputedStyle(tx).fontSize);
+    while(tx.scrollHeight>tx.clientHeight+1&&fs>min){fs-=1;tx.style.fontSize=fs+'px'}if(tx.scrollHeight>tx.clientHeight+1)okAll=false;mn=Math.min(mn,fs)}return{fs:mn===99?null:mn,okAll}};
+  let r=best(15);if(!r.okAll){m.classList.add('tight');r=best(15);if(!r.okAll)r=best(12);r.tight=true}
+  m.remove();return r;
+}
 async function renderBook(b,i,ps,title,vl,G){
-  const d=b.ch[i].data,dir=dirOf(vl),rtl=vl==='ar',n=G.length,pg=cur.pg;
-  try{await loadScript(PF)}catch(e){st.book=false;save();return renderChap()}
-  if(cur.b!==b||cur.i!==i)return;
+  const d=b.ch[i].data,dir=dirOf(vl),rtl=vl==='ar',n=G.length;
   killFlip();
-  const pages=G.map((idx,k)=>`<div class="fp"><div class="fpi">${picHtml(b,i,k,idx.map(j=>d.paragraphs[j]).join(' '))}${k===0?`<h2 lang="${vl}" dir="${dir}">${esc(title||t('chap')+' '+(i+1))}</h2>`:''}<div class="text" lang="${vl}" dir="${dir}">${idx.map(j=>`<p class="para" id="p${j}">${String(ps[j]||'').split(/(\s+)/).map(x=>!x||/^\s+$/.test(x)?esc(x):`<a class="w" data-act="word">${esc(x)}</a>`).join('')}</p>`).join('')}</div><span class="fpn">${k+1}</span></div></div>`);
-  $('#chap').innerHTML=`<div class="bookwrap"><div id="flip">${(rtl?pages.slice().reverse():pages).join('')}</div></div>`;
-  $('#chap').classList.add('bk');
-  const fl=$('#flip'),ph=($('#pager')||{}).offsetHeight||90;fl.style.height=Math.max(360,Math.min(980,innerHeight-(fl.getBoundingClientRect().top+scrollY)-ph-16))+'px';
-  const pf=new St.PageFlip(fl,{width:innerWidth<700?460:560,height:innerWidth<700?640:620,size:'stretch',minWidth:250,maxWidth:620,minHeight:300,maxHeight:980,autoSize:false,showCover:false,usePortrait:true,mobileScrollSupport:false,disableFlipByClick:true,maxShadowOpacity:.35,startPage:rtl?n-1-pg:pg});
-  pf.loadFromHTML(document.querySelectorAll('#flip .fp'));
-  fitBook(pf);
-  cur.flip=pf;cur.rtl=rtl;cur.n=n;
-  pf.on('flip',e=>{const k=+e.data;cur.pg=rtl?n-1-k:k;if(!reading)halt();pager(n+1)});
+  const pages=G.map((idx,k)=>`<div class="fpi">${picHtml(b,i,k,idx.map(j=>d.paragraphs[j]).join(' '))}${k===0?`<h2 lang="${vl}" dir="${dir}">${esc(title||t('chap')+' '+(i+1))}</h2>`:''}<div class="text" lang="${vl}" dir="${dir}">${idx.map(j=>`<p class="para" id="p${j}">${String(ps[j]||'').split(/(\s+)/).map(x=>!x||/^\s+$/.test(x)?esc(x):`<span class="w" data-act="word">${esc(x)}</span>`).join('')}</p>`).join('')}</div><span class="fpn">${k+1}</span></div>`);
+  const inside=`<div class="fpi deco"><svg viewBox="80 0 160 180" aria-hidden="true">${BIRD}</svg><h2 dir="auto">${esc(b.title)}</h2><p>${t('chap')} ${i+1}</p></div>`;
+  const endH=`<div class="fpi deco"><p class="big-e" aria-hidden="true">🎉</p><h2>${t('bookEnd')}</h2><p>${t('bookEndD')}</p></div>`;
+  $('#chap').innerHTML=`<div class="bookwrap" id="flip"></div>`;$('#chap').classList.add('bk');
+  const host=$('#flip'),ph=($('#pager')||{}).offsetHeight||90;
+  const avail=Math.max(340,Math.min(900,innerHeight-(host.getBoundingClientRect().top+scrollY)-ph-34));
+  // size first, then fit the text to the page size, then build
+  const probe=document.createElement('div');host.appendChild(probe);const bw=host.getBoundingClientRect().width;probe.remove();
+  const land=bw>=640,PW=Math.round(Math.min(land?(bw-48)/2:bw-28,avail*(land?.78:.74)));
+  const fit=fitPages(pages,PW,avail),fs=fit.fs;
+  const sized=fs?pages.map(h=>h.replace('<div class="text"',`<div class="text" style="font-size:${fs}px"`)):pages;
+  const bk=Book3D(host,{pages:sized,rtl,start:cur.pg,height:avail,insideHtml:inside,endHtml:endH,onTurn:(pg)=>{cur.pg=pg;if(!reading)halt();pager(n+1)}});
+  if(fit.tight)host.querySelector('.b3').classList.add('tight');cur.flip=bk;cur.pg=bk.first();pager(n+1);
 }
-function fitBook(pf){
-  let W,H;try{const r=pf.getRender().getRect();W=r.pageWidth;H=r.height}catch(e){return}if(!W||!H)return;
-  const m=document.createElement('div');m.className='fp';m.style.cssText=`position:fixed;left:-5000px;top:0;width:${W}px;height:${H}px;visibility:hidden`;document.body.appendChild(m);
-  document.querySelectorAll('#flip .fp').forEach(fp=>{const src=fp.querySelector('.text');if(!src)return;m.innerHTML='';const c=fp.querySelector('.fpi').cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));m.appendChild(c);
-    const tx=c.querySelector('.text');let fs=parseFloat(getComputedStyle(tx).fontSize);const min=tx.lang==='ar'?13:12;
-    while(tx.scrollHeight>tx.clientHeight+1&&fs>min){fs-=1;tx.style.fontSize=fs+'px'}
-    src.dataset.fs=fs});
-  m.remove();
-  const all=[...document.querySelectorAll('#flip .fp .text')],mn=Math.min(...all.map(x=>+x.dataset.fs||99));all.forEach(x=>x.style.fontSize=mn+'px');
-}
+let rsz=0,rw=innerWidth;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(cur&&cur.flip&&Math.abs(innerWidth-rw)>40){rw=innerWidth;renderChap()}rw=innerWidth},250)});
 function quizFor(b,i){
   const c=b.ch[i],d=c.data;let QL=c.done&&c.ql?c.ql:(b.vl||b.lang);
   let ps=QL===b.lang?d.paragraphs:(d.tx&&d.tx[QL]&&d.tx[QL].ps);if(!ps){QL=b.lang;ps=d.paragraphs}
@@ -870,7 +1014,7 @@ let wctx=null;
 function openWord(el){
   const b=cur.b,LG=b.vl||b.lang,w=clean(el.textContent),key=LG+':'+norm(w);if(!norm(w))return;
   speak([{text:w,id:'w'}],LG);
-  b.look=b.look||{};const d=b.look[key];
+  b.look=b.look||{};let d=b.look[key];if(d&&LANGS.some(l=>l!==LG&&!trOk(w,d[l],LG,l))){delete b.look[key];d=null}
   if(d){look={d,lang:LG};return openSheet(wordHtml(d,LG))}
   wctx={w,key,LG};const e=emojiOf(w);
   openSheet(`<div class="shw" lang="${LG}" dir="${dirOf(LG)}">${e?`<span aria-hidden="true">${e}</span>`:''}<span>${esc(w)}</span><button class="mini" data-act="sayw" data-w="${esc(w)}" data-l="${LG}" aria-label="${esc(t('readall'))}">${ico.spk}</button></div><div class="end"><button class="big go" data-act="askw">${t('trw')}</button><button class="ghost" data-act="close">${t('close')}</button></div>`);
@@ -879,7 +1023,7 @@ async function askWord(){
   if(!wctx)return;const b=cur.b,{w,key,LG}=wctx;
   openSheet(`<div class="shw" lang="${LG}" dir="${dirOf(LG)}">${esc(w)}</div><p class="msg"><span class="spin"></span></p>`);
   let d;
-  try{const e=emojiOf(w);d={word:w,emo:e};d[LG]=w;for(const l of LANGS)if(l!==LG)d[l]=(await translate([w],LG,l))[0];b.look[key]=d;save()}
+  try{const e=emojiOf(w);d={word:w,emo:e};d[LG]=w;for(const l of LANGS)if(l!==LG)d[l]=(await translate([w],LG,l,true))[0];b.look[key]=d;save()}
   catch(e){if(!$('#ov').hidden)openSheet(`<p class="res">${esc(errMsg(e))}</p><div class="end"><button class="ghost" data-act="close">${t('close')}</button></div>`);return}
   if($('#ov').hidden)return;look={d,lang:LG};openSheet(wordHtml(d,LG));
 }
@@ -888,7 +1032,12 @@ async function askWord(){
 function viewDico(){
   app.innerHTML=`<section class="wrap"><div class="row"><h1>${t('dico')}</h1>${st.words.length>=4?`<button class="big go" data-act="nav" data-h="play">${t('play')}</button>`:''}</div>
   ${st.words.length?`<div class="dico">${st.words.map((w,k)=>`<div class="dw"><b lang="${w.lang}" dir="${dirOf(w.lang)}">${esc(w.w)}</b><button class="mini" data-act="sayw" data-w="${esc(w.w)}" data-l="${w.lang}" aria-label="${esc(t('readall'))}">${ico.spk}</button><span class="tx" dir="auto">${LANGS.filter(l=>l!==w.lang&&w[l]).map(l=>esc(w[l])).join(' · ')}</span><button class="ghost" data-act="delw" data-k="${k}">${t('del')}</button></div>`).join('')}</div>`:`<p class="empty">${t('needw')}</p>`}</section>`;
+  fixWords();
 }
+let fixing=false;
+async function fixWords(){if(fixing)return;fixing=true;let ch=false;
+  try{for(const w of st.words)for(const l of LANGS){if(l===w.lang||trOk(w.w,w[l],w.lang,l))continue;try{w[l]=(await translate([w.w],w.lang,l,true))[0];ch=true}catch(e){}}}
+  finally{fixing=false}if(ch){save();if(location.hash==='#dico')viewDico()}}
 let game=null;
 const ansOf=w=>w.lang!==st.ui?w[st.ui]:w[w.lang==='fr'?'en':'fr'];
 function viewPlay(){
@@ -972,9 +1121,7 @@ document.addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedT
 function turn(dl){
   if(!cur||!cur.b.ch[cur.i].data||!$('#pager'))return;halt();
   const {b,i}=cur,N=groups(b.ch[i].data.paragraphs).length+1,np=cur.pg+dl;
-  if(cur.flip){const f=cur.flip,land=f.getOrientation()==='landscape',k=f.getCurrentPageIndex(),cnt=f.getPageCount(),fw=cur.rtl?dl<0:dl>0;
-    if(fw&&k+(land?2:1)<cnt){flipGo(f,true);return}
-    if(!fw&&k>0){flipGo(f,false);return}
+  if(cur.flip){const f=cur.flip;if(dl>0?f.canNext():f.canPrev()){dl>0?f.next():f.prev();return}
     if(dl>0){cur.pg=N-1;renderChap();scrollTo({top:0});return}
     if(i>0){viewBook(b,i-1,-1);scrollTo({top:0})}return}
   if(np>=0&&np<N){cur.pg=np;renderChap()}
