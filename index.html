@@ -254,12 +254,12 @@ input#tp{font-size:19px;min-height:54px}
 @media(max-width:600px){.micb .ml{display:none}.micb{min-height:44px;padding:4px 12px;flex:none}}
 #tour{position:fixed;inset:0;z-index:60}
 #tour[hidden]{display:none}
-.tspot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px #140f36a8;outline:4px solid #ffd23f;outline-offset:2px;transition:left .35s,top .35s,width .35s,height .35s;pointer-events:none}
+.tspot{position:fixed;z-index:1;border-radius:16px;box-shadow:0 0 0 9999px #140f36a8;outline:4px solid #ffd23f;outline-offset:2px;transition:left .35s,top .35s,width .35s,height .35s;pointer-events:none}
 .tspot.none{left:50%;top:50%;width:0;height:0;outline:0}
-.tbub{position:fixed;display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px #0006;animation:tpop .3s ease-out;box-sizing:border-box}
+.tbub{position:fixed;z-index:2;display:flex;gap:12px;align-items:flex-start;background:#fffdf6;color:#1d1a4d;border:3px solid #ffd23f;border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px #0006;animation:tpop .3s ease-out;box-sizing:border-box}
 .tbird{flex:none;width:66px;animation:tbob 2.4s ease-in-out infinite}.tbird svg{width:100%;height:auto;display:block}
 .tbody{flex:1;min-width:0}.tbody p{margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.45}
-.tctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}.tctl small{margin-inline-end:auto;opacity:.7;font-weight:700}
+.tctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}.tctl small{margin-inline-end:auto;opacity:.7;font-weight:700}.tbub .ghost{color:#4b4580}
 .tctl .big{min-height:46px;padding:6px 18px;font-size:17px}.tsnd{border:0;background:none;font-size:22px;cursor:pointer;padding:4px}
 @keyframes tpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @keyframes tbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
