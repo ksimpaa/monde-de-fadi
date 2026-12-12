@@ -21,7 +21,8 @@ Un vieux crabe leur montra des coquillages de toutes les couleurs. Lila en chois
 Quand Lila rentra au lac, toute sa famille l’attendait. Elle raconta son voyage, et tout le monde voulut voir la mer à son tour.`;
 const WSHTML='<div class="mw-parser-output"><div class="ws-header">Contes</div><p>Il faisait bien beau à la campagne ; c’était l’été. Les blés étaient jaunes, l’avoine verte, le foin en meules dans les prairies vertes.</p><p><img src="//upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Canard.jpg/300px-Canard.jpg" width="300" height="200"></p><p>Au milieu des rayons du soleil s’élevait un vieux château entouré de fossés profonds, et au pied des murs poussaient des feuilles énormes.</p><p>Là, une cane avait établi son nid ; elle couvait ses petits canards, mais cela commençait à l’ennuyer beaucoup, car ses petits tardaient bien à venir.</p><p>Enfin un œuf craqua après l’autre : pip ! pip ! Tous les jaunes d’œufs étaient devenus vivants et sortaient la tête.</p><p>Mais le plus gros œuf était toujours là. Le dernier petit canard qui en sortit était grand et bien laid, tout gris.</p></div>';
 const res=[];const ok=(c,m)=>{res.push((c?'PASS ':'FAIL ')+m)};
-async function setup(b,vp){const ctx=await b.newContext({viewport:vp});const p=await ctx.newPage();p.errs=[];p.tts=[];p.mm=[];
+async function setup(b,vp){const ctx=await b.newContext({viewport:vp,serviceWorkers:'block'});
+ await ctx.addInitScript(()=>{class FakeSR{constructor(){this.lang=''}start(){window.__rec=this;setTimeout(()=>{const txt=window.__say||'';if(txt){const r=[[{transcript:txt}]];this.onresult&&this.onresult({results:r})}setTimeout(()=>this.onend&&this.onend(),50)},100)}stop(){}}window.SpeechRecognition=FakeSR;window.webkitSpeechRecognition=FakeSR;});const p=await ctx.newPage();p.errs=[];p.tts=[];p.mm=[];
  p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts|favicon|402/.test(m.text()))p.errs.push(m.text())});
  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
  await ctx.route(/cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js\/3\.11\.174\/(.*)$/,r=>{const f=r.request().url().split('/').pop();r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync('/tmp/t/node_modules/pdfjs-dist/build/'+f)})});
@@ -46,11 +47,24 @@ async function setup(b,vp){const ctx=await b.newContext({viewport:vp});const p=a
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
 for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,name:'phone'}]){
  const p=await setup(b,vp);const N=vp.name;
- await p.waitForTimeout(700);ok(await p.isVisible('.welcome'),N+': welcome guide shows on first visit');
- await p.screenshot({path:`/tmp/t/${N}-welcome.png`});
- await p.click('[data-act=seen]');ok(!(await p.isVisible('.welcome')),N+': welcome closes');
- await p.reload();await p.waitForTimeout(700);ok(!(await p.isVisible('.welcome')),N+': welcome not shown again');
- await p.click('[data-act=help]');ok(await p.isVisible('.welcome'),N+': help button reopens guide');await p.click('[data-act=seen]');
+ await p.waitForTimeout(900);ok(await p.isVisible('#tour .tbub'),N+': Plume guide starts on first visit');
+ await p.screenshot({path:`/tmp/t/${N}-tour1.png`});
+ const seenAt=[];let spots=0,n=0;
+ for(;n<25&&await p.isVisible('#tour .tbub');n++){
+   const sp=await p.$eval('#tour .tspot',e=>!e.classList.contains('none')&&e.getBoundingClientRect().width>0);if(sp)spots++;
+   seenAt.push((await p.evaluate(()=>location.hash))||'#');
+   const inView=await p.$eval('#tour .tbub',e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1&&r.left>=0&&r.right<=innerWidth+1});if(!inView)ok(false,N+': bubble '+n+' inside the screen');
+   if(n===6)await p.screenshot({path:`/tmp/t/${N}-tour-add.png`});if(n===10)await p.screenshot({path:`/tmp/t/${N}-tour-read.png`});
+   await p.click('#tour [data-act=tnext]');await p.waitForTimeout(450)}
+ ok(n>=14,N+': guide has '+n+' steps');ok(spots>=n-2,N+': guide points at a button on '+spots+' steps');
+ ok(seenAt.some(h=>h==='#add')&&seenAt.some(h=>h.startsWith('#book-')),N+': guide visits the add page and a story');
+ ok(p.tts.length>0,N+': Plume speaks the guide aloud');
+ ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('fadi-reader-v1')).seen===1),N+': guide remembered as seen');
+ await p.reload();await p.waitForTimeout(800);ok(!(await p.isVisible('#tour .tbub')),N+': guide not shown again');
+ await p.click('[data-act=help]');await p.waitForTimeout(500);ok(await p.isVisible('#tour .tbub'),N+': "?" button replays the guide');
+ await p.click('#tour [data-act=tskip]');await p.waitForTimeout(200);ok(!(await p.isVisible('#tour .tbub')),N+': guide can be skipped');
+ await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(300);
+ ok(await p.isVisible('.daily'),N+': daily challenge shown on home');
  ok(await p.$$eval('.how li',e=>e.length)===4,N+': how-it-works steps on home');
  await p.screenshot({path:`/tmp/t/${N}-home.png`,fullPage:true});
  await p.click('[data-act=try]');ok((await p.inputValue('#tx')).includes('Basile'),N+': sample story loaded');
@@ -76,6 +90,11 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  await p.click('[data-act=readall]');await p.waitForTimeout(300);ok(p.tts.includes('ar'),N+': listen in Arabic uses online voice');await p.click('[data-act=readall]');
  const before=p.gt.length+p.mm.length;await p.click('[data-act=vl][data-l=en]');await p.waitForSelector('.text[lang=en]');ok(p.gt.length+p.mm.length===before,N+': translation cached, no new request');
  await p.click('[data-act=vl][data-l=fr]');await p.waitForSelector('.text[lang=fr]');
+ // read aloud with the mic
+ await p.evaluate(()=>{window.__say=[...document.querySelectorAll('#chap .text .w')].slice(0,12).map(e=>e.textContent).join(' ')});
+ const xpa=await p.evaluate(()=>JSON.parse(localStorage.getItem('fadi-reader-v1')).xp);
+ await p.click('[data-act=mic]');await p.waitForTimeout(800);const nok=await p.$$eval('#chap .w.ok',e=>e.length);ok(nok>=8,N+': mic reading marks '+nok+' words read well');
+ ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('fadi-reader-v1')).xp)>xpa,N+': reading aloud earns XP');
  // word
  await p.click('.w >> nth=8');ok(await p.isVisible('#ov'),N+': tapping a word opens card');await p.click('[data-act=askw]');await p.waitForSelector('.tri');ok(/[\u0600-\u06FF]/.test(await p.textContent('.tri'))&&(await p.textContent('.tri')).includes('[en]'),N+': word translated, Arabic row is in Arabic');
  await p.click('[data-act=addlook]');await p.click('[data-act=close]');
@@ -110,7 +129,7 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  await p.waitForFunction(()=>document.querySelector('#tx').value.includes('Rusty'),null,{timeout:20000}).then(()=>ok(true,N+': PDF text extracted'),()=>ok(false,N+': PDF text extracted'));
  await p.click('[data-act=create]');await p.waitForSelector('#pager');
  // home
- await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);ok(await p.$$eval('.book',e=>e.length)===3,N+': library shows 3 books');
+ await p.click('[data-act=nav][data-h=home]');await p.waitForTimeout(250);ok(await p.isVisible('.daily.done'),N+': daily challenge done after a chapter');ok(await p.$$eval('.book',e=>e.length)===4,N+': library shows 4 books (with the guide story)');
 
  // ---- create a story ----
  const title=()=>p.$eval('.bhead h1',e=>e.textContent);
@@ -172,6 +191,12 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  ok(rs2.length===2&&!rs2.some(x=>/allumettes/.test(x)),N+': empty search proposes safe random tales '+JSON.stringify(rs2));
  // dico & game
  await p.click('[data-act=nav][data-h=dico]');await p.waitForTimeout(250);await p.waitForTimeout(800);ok(await p.evaluate(()=>{const w=JSON.parse(localStorage.getItem('fadi-reader-v1')).words.find(x=>x.w==='long');return !w||/[؀-ۿ]/.test(w.ar)}),N+': old wrong translation in dico fixed');const nw=await p.$$eval('.dw',e=>e.length);ok(nw>=4,N+': dictionary has '+nw+' words');
+ await p.click('[data-act=cards]');let nc=0;for(;nc<30&&await p.$('.wcard');nc++){await p.click('[data-act=cardflip]');await p.waitForTimeout(80);if(nc===0)ok(await p.isVisible('.wcard .wb'),N+': card shows the translation when tapped');await p.click('[data-act=card][data-ok="1"]');await p.waitForTimeout(80)}
+ ok(nc>=4&&(await p.textContent('#sheet')).length>5&&!(await p.$('.wcard')),N+': reviewed '+nc+' word cards');
+ ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('fadi-reader-v1')).words.every(w=>w.due>new Date().toISOString().slice(0,10))),N+': reviewed words come back on a later day');
+ await p.click('#sheet [data-act=close]');
+ await p.click('[data-act=settings]');await p.click('[data-act=parents]');await p.waitForSelector('.pgrid');const pv=await p.$$eval('.pgrid b',e=>e.map(x=>x.textContent));ok(+pv[1]>=1&&/%/.test(pv[2]),N+': parents see chapters and scores '+JSON.stringify(pv));
+ ok(await p.$$eval('.ptab tbody tr',e=>e.length)===7,N+': parents see the last 7 days');await p.screenshot({path:`/tmp/t/${N}-parents.png`});await p.click('#sheet [data-act=close]');
  await p.click('[data-act=nav][data-h=play]');await p.waitForTimeout(250);ok(await p.isVisible('.pq'),N+': word challenge starts');
  for(let k=0;k<12&&await p.$('[data-act=pans]');k++){await p.click('[data-act=pans] >> nth=0');await p.waitForTimeout(2000)}
  ok(await p.isVisible('text=/\\d+\\/\\d+/'),N+': word challenge finishes with score');
@@ -183,4 +208,9 @@ for(const vp of [{width:1280,height:850,name:'desktop'},{width:390,height:844,na
  await p.click('.book .cover >> nth=2');await p.waitForSelector('#pager');await p.screenshot({path:`/tmp/t/${N}-reader-ar.png`});
  ok(p.errs.length===0,N+': no script errors '+JSON.stringify(p.errs.slice(0,3)));
 }
+// offline: service worker keeps the app
+{const ctx=await b.newContext();const p=await ctx.newPage();await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));await p.goto('http://localhost:8765/');
+ const ctl=await p.evaluate(async()=>{await navigator.serviceWorker.ready;for(let k=0;k<30&&!navigator.serviceWorker.controller;k++)await new Promise(r=>setTimeout(r,100));return !!navigator.serviceWorker.controller}).catch(()=>false);
+ if(!ctl){await p.reload();await p.waitForTimeout(500)}
+ await ctx.setOffline(true);await p.reload().catch(()=>{});await p.waitForTimeout(800);ok(await p.isVisible('.hero, #tour .tbub'),'offline: app opens without internet');await ctx.close()}
 console.log(res.join('\n'));console.log(res.filter(x=>x.startsWith('FAIL')).length+' failed / '+res.length);await b.close()})().catch(e=>{console.log(res.join('\n'));console.log('CRASH',e.message);process.exit(1)});

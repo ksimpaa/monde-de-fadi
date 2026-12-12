@@ -3,6 +3,12 @@
 Une appli web gratuite pour lire n'importe quelle histoire en **arabe**, en **français** ou en **anglais**, de façon ludique, pensée pour un enfant de 11 ans.
 
 ## Ce qu'elle fait
+- **Plume, le guide** : à la première visite, l'oiseau Plume montre chaque bouton (projecteur, bulle, voix) et fait essayer une histoire. Le bouton « ? » relance la visite.
+- **Je lis** 🎤 : Fadi lit la page au micro, les mots bien lus deviennent verts (reconnaissance vocale du navigateur, Chrome/Edge).
+- **Défi du jour** : une idée d'histoire par jour, +30 XP quand un chapitre est fini.
+- **Cartes de mots** : révision espacée des mots du dico (un mot su revient 1, 2, 4, 8 puis 16 jours plus tard).
+- **Coin des parents** (dans Réglages) : temps de lecture des 7 derniers jours, pages, chapitres, bonnes réponses, lecture à voix haute.
+- **Hors ligne** : l'appli et les images déjà vues restent disponibles sans internet (service worker `sw.js`).
 - **Créer mon histoire** : on écrit quelques mots (des canards, un prince…) et une histoire originale est écrite pour lui (Pollinations, gratuit et sans clé, limité à une histoire toutes les 45 secondes environ). Si le service est occupé, un compte à rebours s'affiche et une histoire toute prête est proposée.
 - **Trouver une histoire** : recherche dans les contes d'Andersen sur Wikisource (domaine public), avec leurs illustrations d'origine. Certains contes tristes ou effrayants sont exclus.
 - **Livre 3D** : bouton « Livre » pour lire dans un livre en 3D (couverture, épaisseur des pages) dont la page se courbe vraiment quand on la tourne, à la souris ou au doigt. Fait maison en CSS 3D, sans bibliothèque, et le texte reste touchable mot par mot.

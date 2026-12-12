@@ -236,6 +236,34 @@ input#tp{font-size:19px;min-height:54px}
 .b3 .big-e{font-size:60px}
 .b3.tight .pic{height:19%}
 .fpn{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;color:#8a85b5}
+.micb{min-height:52px;padding:6px 16px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:17px;display:inline-flex;gap:6px;align-items:center}
+.micb.on{background:#ff5a5f;color:#fff;border-color:#ff5a5f;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ff5a5f33}}
+.w.ok{background:#b8f0c4;color:#10391b;border-radius:5px}
+.dwrap{padding-bottom:0}
+.daily{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:3px solid #ffd23f;border-radius:22px;padding:14px 18px}
+.daily h2{margin:0 0 4px}.daily p{margin:0}.daily .idea{font-weight:800;margin-top:4px}.daily>div{flex:1;min-width:200px}.daily .de{font-size:40px}
+.daily.done{border-color:var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
+.pgrid div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}.pgrid b{display:block;font-size:26px}.pgrid small{opacity:.75;font-weight:700}
+.ptab{width:100%;border-collapse:collapse;margin:8px 0}.ptab th,.ptab td{padding:6px;border-bottom:1px solid var(--line);text-align:start}
+.pbooks{list-style:none;padding:0;margin:0;display:grid;gap:6px}.pbooks li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pbooks small{opacity:.75}
+.cardz{text-align:center;display:grid;gap:12px;justify-items:center}.cardz .de{font-size:56px;margin:0}
+.wcard{width:min(100%,360px);min-height:200px;border-radius:22px;border:3px solid #ffd23f;background:var(--card);color:var(--ink);display:grid;place-items:center;gap:8px;padding:18px;cursor:pointer;font:inherit;animation:tpop .25s}
+.wcard .wf{font-size:34px;font-weight:800}.wcard .wb{display:grid;gap:6px;font-size:20px}.wcard .wb small{opacity:.6;font-size:13px}
+@media(max-width:600px){.micb .ml{display:none}.micb{min-height:44px;padding:4px 12px;flex:none}}
+#tour{position:fixed;inset:0;z-index:60}
+#tour[hidden]{display:none}
+.tspot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px #140f36a8;outline:4px solid #ffd23f;outline-offset:2px;transition:left .35s,top .35s,width .35s,height .35s;pointer-events:none}
+.tspot.none{left:50%;top:50%;width:0;height:0;outline:0}
+.tbub{position:fixed;display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px #0006;animation:tpop .3s ease-out;box-sizing:border-box}
+.tbird{flex:none;width:66px;animation:tbob 2.4s ease-in-out infinite}.tbird svg{width:100%;height:auto;display:block}
+.tbody{flex:1;min-width:0}.tbody p{margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.45}
+.tctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}.tctl small{margin-inline-end:auto;opacity:.7;font-weight:700}
+.tctl .big{min-height:46px;padding:6px 18px;font-size:17px}.tsnd{border:0;background:none;font-size:22px;cursor:pointer;padding:4px}
+@keyframes tpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes tbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.tbird,.tbub{animation:none}.tspot{transition:none}}
 #toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;display:grid;gap:6px;justify-items:center;pointer-events:none;width:max-content;max-width:92vw}
 #toast div{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;animation:tin .3s;text-align:center}
 @keyframes tin{from{transform:translateY(10px);opacity:0}}
@@ -572,7 +600,7 @@ async function readPage(){
   const ok=await speak(G[me].map(j=>({text:ps[j],id:'p'+j})),vl);
   if(ok&&reading&&cur.b===b&&cur.i===i&&cur.pg===me&&me+1<G.length){
     if(cur.flip){const f=cur.flip;cur.pg=me+1;if(!f.visible(me+1))await f.next();if(!reading||cur.flip!==f)return;cur.pg=me+1;pager(G.length+1);readPage();return}
-    cur.pg++;await renderChap();scrollTo({top:0});readPage()}
+    cur.pg++;logDay().p++;await renderChap();scrollTo({top:0});readPage()}
   else{reading=false;setTalk(false)}
 }
 function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}}
@@ -646,6 +674,7 @@ function viewHome(){
   const col=id=>COVERS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%COVERS.length];
   app.innerHTML=`<section class="hero"><div class="hin"><div><h1>${t('hi')} ${esc(st.name)} !</h1><p>${t('heroP')}</p><div class="hbtn"><button class="big go" data-act="new">${t('new')}</button><button class="big alt" data-act="try">${t('try')}</button></div></div><div class="hart">${SCENE}</div></div>
   <div class="stats"><div class="st"><b>${Math.floor(st.xp/100)+1}</b><small>${t('lvl')}</small></div><div class="st"><b>${st.xp}</b><small>${t('xp')}</small></div><div class="st"><b>${st.streak}</b><small>${t('streak')}</small></div><div class="st"><b>${st.words.length}</b><small>${t('words')}</small></div></div></section>
+  <div class="wrap dwrap">${dailyHtml()}</div>
   <section class="wrap"><h2>${t('howto')}</h2><ol class="how">${STEPS.slice(0,4).map(([k,e],n)=>`<li><span aria-hidden="true">${e}</span><b>${n+1}. ${t(k)}</b><small>${t(k+'d')}</small></li>`).join('')}</ol>
   <h2>${t('lib')}</h2>
   ${st.books.length?`<div class="shelf">${st.books.map(b=>`<div class="book"><button class="cover" style="background:${col(b.id)}" data-act="open" data-id="${esc(b.id)}"><span dir="auto">${esc(b.title)}</span></button><div class="binfo"><div><span class="chip">${LN[b.lang]}</span> ${done(b)}/${b.ch.length} ${t('chaps')}</div><div class="prog"><i style="width:${Math.round(done(b)/b.ch.length*100)}%"></i></div><button class="ghost" data-act="delbook" data-id="${esc(b.id)}">${t('del')}</button></div></div>`).join('')}</div>`:`<p class="empty">${t('emptylib')}</p>`}
@@ -824,7 +853,7 @@ async function viewBook(b,i,pg){
   if(i==null){i=b.ch.findIndex(c=>!c.done);if(i<0)i=0}
   cur={b,i,pg:pg||0};picks={};const vl=b.vl||b.lang;
   app.innerHTML=`<section class="wrap"><div class="bhead"><button class="ghost" data-act="nav" data-h="home">${t('back')}</button><h1 dir="auto">${esc(b.title)}</h1><button class="modeb" data-act="bookmode" title="${esc(st.book?t('pageMode'):t('bookMode'))}"><span aria-hidden="true">${st.book?'📄':'📖'}</span>${st.book?t('pageMode'):t('bookMode')}</button></div>
-  <div class="vls" role="group" aria-label="${esc(t('readlang'))}"><b>${t('readlang')}</b>${LANGS.map(l=>`<button class="vl ${l===vl?'on':''}" data-act="vl" data-l="${l}" lang="${l}" aria-pressed="${l===vl}">${LN[l]}</button>`).join('')}</div>
+  <div class="vls" role="group" aria-label="${esc(t('readlang'))}"><b>${t('readlang')}</b>${LANGS.map(l=>`<button class="vl ${l===vl?'on':''}" data-act="vl" data-l="${l}" lang="${l}" aria-pressed="${l===vl}">${LN[l]}</button>`).join('')}${SR?`<button class="micb" data-act="mic" title="${esc(t('mic'))}" aria-label="${esc(t('mic'))}"><span aria-hidden="true">🎤</span><span class="ml">${t('mic')}</span></button>`:''}</div>
   <nav class="map" id="map">${mapHtml(b,i)}</nav><article id="chap" class="chap"></article><div class="pager" id="pager"></div></section>`;
   const s=$('.stone.cur');if(s)s.scrollIntoView({block:'nearest',inline:'center'});
   if(!b.ch[i].data)b.ch[i].data=quickData(b.ch[i].raw,b.lang);
@@ -972,7 +1001,7 @@ async function renderBook(b,i,ps,title,vl,G){
   const land=bw>=640,PW=Math.round(Math.min(land?(bw-48)/2:bw-28,avail*(land?.78:.74)));
   const fit=fitPages(pages,PW,avail),fs=fit.fs;
   const sized=fs?pages.map(h=>h.replace('<div class="text"',`<div class="text" style="font-size:${fs}px"`)):pages;
-  const bk=Book3D(host,{pages:sized,rtl,start:cur.pg,height:avail,insideHtml:inside,endHtml:endH,onTurn:(pg)=>{cur.pg=pg;if(!reading)halt();pager(n+1)}});
+  const bk=Book3D(host,{pages:sized,rtl,start:cur.pg,height:avail,insideHtml:inside,endHtml:endH,onTurn:(pg,dr)=>{cur.pg=pg;if(dr>0){logDay().p++;save()}if(!reading)halt();pager(n+1)}});
   if(fit.tight)host.querySelector('.b3').classList.add('tight');cur.flip=bk;cur.pg=bk.first();pager(n+1);
 }
 let rsz=0,rw=innerWidth;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(cur&&cur.flip&&Math.abs(innerWidth-rw)>40){rw=innerWidth;renderChap()}rw=innerWidth},250)});
@@ -995,7 +1024,7 @@ function results(already){
   q.forEach((x,k)=>{const fs=$(`.q[data-k="${k}"]`);const m=already?(c.ans&&c.ans[k]!=null?c.ans[k]:-1):picks[k];const a=+x.answer;
     fs.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;o.classList.remove('sel');o.classList.toggle('right',j===a);o.classList.toggle('wrong',j===m&&m!==a)});
     if(m===a)ok++;fs.querySelector('.why').textContent=(m===a?t('good'):t('bad'))+' '+(x.why||'')});
-  if(!already){c.ans=Object.assign({},picks);c.ql=cur.QL;if(!c.done){c.done=true;st.chapsDone++;if(q.length&&ok===q.length)st.perfect++;touchDay();save();addXP(ok*10+20);confetti();badges();toast(t('done'))}else save()}
+  if(!already){c.ans=Object.assign({},picks);c.ql=cur.QL;if(!c.done){c.done=true;st.chapsDone++;{const L=logDay();L.c++;L.q+=q.length;L.ok+=ok}dailyWin();if(q.length&&ok===q.length)st.perfect++;touchDay();save();addXP(ok*10+20);confetti();badges();toast(t('done'))}else save()}
   const last=i+1>=b.ch.length;
   $('#endz').innerHTML=`<p class="res">${q.length?t('score')+' : '+ok+'/'+q.length:t('done')}</p>`+(last?`<p class="res">${t('finished')}</p>`:`<button class="big go" data-act="chap" data-i="${i+1}">${t('next')}</button>`);
   $('#map').innerHTML=mapHtml(b,i);
@@ -1030,7 +1059,7 @@ async function askWord(){
 
 /* ---------- dico & play ---------- */
 function viewDico(){
-  app.innerHTML=`<section class="wrap"><div class="row"><h1>${t('dico')}</h1>${st.words.length>=4?`<button class="big go" data-act="nav" data-h="play">${t('play')}</button>`:''}</div>
+  app.innerHTML=`<section class="wrap"><div class="row"><h1>${t('dico')}</h1>${st.words.length?`<button class="big alt" data-act="cards">🃏 ${t('cards')}${dueWords().length?` <span class="chip">${t('cardsN').replace('{n}',dueWords().length)}</span>`:''}</button>`:''}${st.words.length>=4?`<button class="big go" data-act="nav" data-h="play">${t('play')}</button>`:''}</div>
   ${st.words.length?`<div class="dico">${st.words.map((w,k)=>`<div class="dw"><b lang="${w.lang}" dir="${dirOf(w.lang)}">${esc(w.w)}</b><button class="mini" data-act="sayw" data-w="${esc(w.w)}" data-l="${w.lang}" aria-label="${esc(t('readall'))}">${ico.spk}</button><span class="tx" dir="auto">${LANGS.filter(l=>l!==w.lang&&w[l]).map(l=>esc(w[l])).join(' · ')}</span><button class="ghost" data-act="delw" data-k="${k}">${t('del')}</button></div>`).join('')}</div>`:`<p class="empty">${t('needw')}</p>`}</section>`;
   fixWords();
 }
@@ -1060,7 +1089,7 @@ function playQ(){
 const STEPS=[['h1','📚'],['h2','🌍'],['h3','🔊'],['h4','👆'],['h5','🏆']];
 function openHelp(){openSheet(`<div class="welcome"><svg viewBox="80 0 160 180" aria-hidden="true">${BIRD}</svg><h2>${esc(t('helpT').replace('{n}',st.name))}</h2><ol class="steps">${STEPS.map(([k,e],n)=>`<li><span class="sn" aria-hidden="true">${e}</span><div><b>${n+1}. ${t(k)}</b><p>${t(k+'d')}</p></div></li>`).join('')}</ol><div class="end"><button class="big go" data-act="seen">${t('letsgo')}</button></div></div>`)}
 function openSettings(){
-  openSheet(`<h2 style="margin-top:0">${t('set')}</h2>
+  openSheet(`<div class="row"><h2 style="margin:0">${t('set')}</h2><button class="ghost" data-act="parents">👪 ${t('parents')}</button></div>
   <div class="field"><label for="nm"><b>${t('name')}</b></label><input type="text" id="nm" value="${esc(st.name)}" maxlength="30"></div>
   <div class="field"><b>${t('ui')}</b><div class="langs">${LANGS.map(l=>`<button class="lg ${l===st.ui?'on':''}" data-act="uil" data-l="${l}" lang="${l}">${LN[l]}</button>`).join('')}</div></div>
   <div class="field"><b>${t('voices')}</b>${LANGS.map(l=>{const vs=devVoices(l),cv=(st.voice||{})[l]||'';return `<div class="vrow"><span lang="${l}">${LN[l]}</span><select id="v_${l}" aria-label="${LN[l]}"><option value="">${t('auto')}</option><option value="google" ${cv==='google'?'selected':''}>${t('gvoice')}</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${cv===v.voiceURI?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="mini" data-act="vtest" data-l="${l}">${ico.spk} ${t('test')}</button></div>`}).join('')}<p class="hint">${t('voicehelp')}</p></div>
@@ -1071,6 +1100,150 @@ function openSettings(){
   $('#rt').oninput=e=>$('#rtv').textContent=e.target.value;
 }
 let uiPick=null;
+
+/* ---------- Plume's guided tour ---------- */
+const TOUR={
+fr:{t1:'Salut {n} ! Moi, c’est Plume. Je vais te montrer comment marche ton monde de lecture. Touche « Suivant » !',t2:'Ici, tu choisis une nouvelle histoire.',t3:'Ici, ton niveau. Chaque page lue et chaque bonne réponse te donnent des points.',t4:'« Mon dico » garde tous les mots que tu as choisis.',t5:'« Défi mots » : un petit jeu avec tes mots.',t6:'Les réglages : ton prénom, la langue de l’appli, les voix et la vitesse.',t7:'Écris quelques mots, par exemple « des canards », et je crée une histoire rien que pour toi.',t8:'Ou cherche un vrai conte, avec ses images.',t9:'Ou donne ton histoire à toi : un texte, un PDF ou la photo d’un livre.',t10:'On essaie ensemble ? Voici une histoire. Choisis la langue pour lire et écouter. Tu peux changer quand tu veux.',t11:'Touche « Écouter » : je lis l’histoire à voix haute et je tourne les pages.',t12:'« Suivant » et « Précédent » pour changer de page. Tu peux aussi glisser avec le doigt.',t13:'Touche « Livre » pour lire dans un vrai livre en 3D.',t14:'Touche un mot pour l’entendre et le traduire. Tu peux le garder dans ton dico.',t15:'Chaque rond est un chapitre. À la fin, je te pose des questions sur l’histoire.',t16:'C’est parti ! Si tu oublies, touche ce point d’interrogation et je reviens. Bonne lecture !',tnext:'Suivant',tend:'Terminer',tskip:'Passer',tsound:'Son',tstep:'{a} sur {b}'},
+en:{t1:'Hi {n}! I’m Feather. Let me show you how your reading world works. Tap “Next”!',t2:'Here you choose a new story.',t3:'This is your level. Every page you read and every right answer gives you points.',t4:'“My words” keeps all the words you picked.',t5:'“Word challenge”: a little game with your words.',t6:'Settings: your name, the app language, the voices and the speed.',t7:'Type a few words, like “ducks”, and I make a story just for you.',t8:'Or find a real fairy tale, with its pictures.',t9:'Or bring your own story: a text, a PDF or a photo of a book.',t10:'Shall we try together? Here is a story. Pick the language to read and listen in. You can switch any time.',t11:'Tap “Listen”: I read the story out loud and turn the pages.',t12:'“Next” and “Previous” change the page. You can also swipe with your finger.',t13:'Tap “Book” to read in a real 3D book.',t14:'Tap a word to hear it and translate it. You can keep it in your word list.',t15:'Each circle is a chapter. At the end, I ask you questions about the story.',t16:'Off you go! If you forget, tap this question mark and I’ll come back. Happy reading!',tnext:'Next',tend:'Finish',tskip:'Skip',tsound:'Sound',tstep:'{a} of {b}'},
+ar:{t1:'مرحبًا يا {n}! أنا ريشة. سأريك كيف يعمل عالم القراءة الخاص بك. المس «التالي»!',t2:'من هنا تختار قصة جديدة.',t3:'هنا مستواك. كل صفحة تقرؤها وكل إجابة صحيحة تعطيك نقاطًا.',t4:'«قاموسي» يحفظ كل الكلمات التي اخترتها.',t5:'«تحدّي الكلمات»: لعبة صغيرة بكلماتك.',t6:'الإعدادات: اسمك، ولغة التطبيق، والأصوات، والسرعة.',t7:'اكتب بضع كلمات، مثل «بطّ»، وسأؤلّف لك قصة خاصة بك.',t8:'أو ابحث عن حكاية حقيقية مع صورها.',t9:'أو أعطني قصتك: نصًّا أو ملف PDF أو صورة كتاب.',t10:'هل نجرّب معًا؟ هذه قصة. اختر اللغة التي تقرأ وتسمع بها. يمكنك التغيير متى شئت.',t11:'المس «استمع»: أقرأ القصة بصوت عالٍ وأقلّب الصفحات.',t12:'«التالي» و«السابق» لتغيير الصفحة. ويمكنك أيضًا السحب بإصبعك.',t13:'المس «كتاب» لتقرأ في كتاب حقيقي ثلاثي الأبعاد.',t14:'المس كلمة لتسمعها وتترجمها. ويمكنك حفظها في قاموسك.',t15:'كل دائرة فصل. وفي النهاية أطرح عليك أسئلة عن القصة.',t16:'هيّا بنا! إن نسيت، المس علامة الاستفهام هذه وسأعود. قراءة ممتعة!',tnext:'التالي',tend:'إنهاء',tskip:'تخطَّ',tsound:'الصوت',tstep:'{a} من {b}'}};
+for(const l of LANGS)Object.assign(T[l],TOUR[l]);
+const TSTEPS=[
+ {k:'t1',at:'home'},
+ {k:'t2',at:'home',sel:'.hero [data-act=new]'},
+ {k:'t3',at:'home',sel:'#lv'},
+ {k:'t4',at:'home',sel:'#nav [data-h=dico]'},
+ {k:'t5',at:'home',sel:'#nav [data-h=play]'},
+ {k:'t6',at:'home',sel:'#nav [data-act=settings]'},
+ {k:'t7',at:'add',sel:'[data-act=tab][data-k=make]'},
+ {k:'t8',at:'add',sel:'[data-act=tab][data-k=find]'},
+ {k:'t9',at:'add',sel:'[data-act=tab][data-k=own]'},
+ {k:'t10',at:'sample',sel:'.vls'},
+ {k:'t11',at:'sample',sel:'[data-act=readall]'},
+ {k:'t12',at:'sample',sel:'[data-act=next]'},
+ {k:'t13',at:'sample',sel:'.modeb'},
+ {k:'t14',at:'sample',sel:'#chap .text .w'},
+ {k:'t15',at:'sample',sel:'#map'},
+ {k:'t16',at:'any',sel:'#nav [data-act=help]'}];
+let tour=null;
+const visEl=sel=>{if(!sel)return null;const e=$(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'?e:null};
+function startTour(){
+  closeSheet();halt();
+  tour={i:0,mute:!!st.tmute,book:st.book};st.book=false;
+  let el=$('#tour');if(!el){el=document.createElement('div');el.id='tour';document.body.appendChild(el)}
+  el.hidden=false;document.body.classList.add('touring');
+  tourShow();
+}
+async function tourPlace(s){
+  const h=location.hash.slice(1)||'home';
+  if(s.at==='home'&&h!=='home'){go('home');await sleep(260)}
+  if(s.at==='add'){if(h!=='add'){addTab='make';go('add');await sleep(260)}}
+  if(s.at==='sample'&&!(cur&&cur.b&&cur.b.sample&&h.startsWith('book-'))){
+    let b=st.books.find(x=>x.sample);
+    if(!b){const parts=SAMPLE_PARTS.slice(),first=SAMPLE.split('\n').find(x=>x.trim());b={id:Date.now().toString(36),title:first.trim().slice(0,50),lang:'fr',quick:true,sample:1,ch:parts.map(raw=>({raw,done:false,data:quickData(raw,'fr')})),look:{},at:Date.now()};st.books.unshift(b);save()}
+    go('book-'+b.id);await sleep(320)}
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function tourShow(){
+  if(!tour)return;const s=TSTEPS[tour.i],my=tour;
+  await tourPlace(s);if(tour!==my)return;
+  let el=visEl(s.sel);
+  if(el){el.scrollIntoView({block:'center',behavior:'instant'});await sleep(60)}
+  if(tour!==my)return;el=visEl(s.sel);
+  const txt=t(s.k).replace('{n}',st.name),last=tour.i===TSTEPS.length-1,n=TSTEPS.length,dir=dirOf(st.ui);
+  const box=$('#tour');
+  box.innerHTML=`<div class="tspot ${el?'':'none'}"></div><div class="tbub" role="dialog" aria-live="polite" lang="${st.ui}" dir="${dir}"><div class="tbird"><svg viewBox="80 0 160 180" aria-hidden="true">${BIRD}</svg></div><div class="tbody"><p>${esc(txt)}</p><div class="tctl"><small>${t('tstep').replace('{a}',tour.i+1).replace('{b}',n)}</small><button class="tsnd" data-act="tsound" aria-pressed="${!tour.mute}" aria-label="${esc(t('tsound'))}">${tour.mute?'🔇':'🔊'}</button>${last?'':`<button class="ghost" data-act="tskip">${t('tskip')}</button>`}<button class="big go" data-act="tnext">${last?t('tend'):t('tnext')} ${last?'🎉':''}</button></div></div></div>`;
+  const sp=box.querySelector('.tspot'),bub=box.querySelector('.tbub');
+  const vw=innerWidth,vh=innerHeight,bw=Math.min(380,vw-24);bub.style.width=bw+'px';
+  if(el){const r=el.getBoundingClientRect(),pad=8;
+    Object.assign(sp.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+    const bh=bub.offsetHeight;let top=r.bottom+18;if(top+bh>vh-8)top=r.top-bh-18;if(top<8)top=Math.max(8,Math.min(vh-bh-8,r.bottom+18));
+    let left=r.left+r.width/2-bw/2;left=Math.max(12,Math.min(vw-bw-12,left));bub.style.left=left+'px';bub.style.top=top+'px';
+  }else{bub.style.left=(vw-bw)/2+'px';bub.style.top=Math.max(12,(vh-bub.offsetHeight)/2)+'px';bub.classList.add('center')}
+  box.querySelector('[data-act=tnext]').focus({preventScroll:true});
+  stopTalk();if(!tour.mute)speak([{text:txt,id:'w'}],st.ui);
+}
+function tourNext(){if(!tour)return;if(tour.i>=TSTEPS.length-1)return endTour();tour.i++;tourShow()}
+function endTour(){if(tour&&tour.book)st.book=true;tour=null;stopTalk();st.seen=1;save();const b=$('#tour');if(b){b.hidden=true;b.innerHTML=''}document.body.classList.remove('touring')}
+addEventListener('resize',()=>{if(tour)tourShow()});
+
+/* ---------- extras: mic reading, daily challenge, parents' corner, word cards ---------- */
+const FEAT={
+fr:{mic:'Je lis',micT:'Lis la page à voix haute, je t’écoute…',micRes:'{a} mots bien lus sur {b} !',micNo:'Je n’ai rien entendu. Réessaie près du micro.',micErr:'Le micro n’est pas autorisé.',
+ daily:'Défi du jour',dailyD:'Lis un chapitre et réponds aux questions : +30 XP en bonus !',dailyIdea:'Idée du jour : {x}',dailyGo:'Je relève le défi',dailyDone:'Défi du jour réussi ! Reviens demain pour le suivant.',dailyWin:'Défi du jour réussi ! +30 XP',
+ parents:'Coin des parents',pWeek:'Cette semaine',pMin:'min',pPages:'pages',pChaps:'Chapitres finis',pScore:'Bonnes réponses',pWords:'Mots dans le dico',pRead:'Lecture à voix haute',pBooks:'Livres',pNone:'Pas encore de lecture.',pDay:'Jour',
+ cards:'Réviser mes mots',cardsN:'{n} à revoir',cardTap:'Touche la carte pour voir la traduction',cardKnew:'Je savais',cardAgain:'À revoir',cardsDone:'Bravo, tous tes mots sont révisés pour aujourd’hui !',
+ offline:'Hors ligne : tes histoires déjà ouvertes marchent quand même.'},
+en:{mic:'I read',micT:'Read the page out loud, I’m listening…',micRes:'{a} words read well out of {b}!',micNo:'I didn’t hear anything. Try again near the mic.',micErr:'The microphone is not allowed.',
+ daily:'Daily challenge',dailyD:'Read a chapter and answer the questions: +30 bonus XP!',dailyIdea:'Today’s idea: {x}',dailyGo:'Take the challenge',dailyDone:'Daily challenge done! Come back tomorrow for the next one.',dailyWin:'Daily challenge done! +30 XP',
+ parents:'Parents’ corner',pWeek:'This week',pMin:'min',pPages:'pages',pChaps:'Chapters finished',pScore:'Right answers',pWords:'Words in the list',pRead:'Reading out loud',pBooks:'Books',pNone:'No reading yet.',pDay:'Day',
+ cards:'Review my words',cardsN:'{n} to review',cardTap:'Tap the card to see the translation',cardKnew:'I knew it',cardAgain:'Again',cardsDone:'Well done, all your words are reviewed for today!',
+ offline:'Offline: the stories you already opened still work.'},
+ar:{mic:'أنا أقرأ',micT:'اقرأ الصفحة بصوت عالٍ، أنا أستمع…',micRes:'قرأت {a} كلمة جيدًا من {b}!',micNo:'لم أسمع شيئًا. حاول مرة أخرى قرب الميكروفون.',micErr:'الميكروفون غير مسموح به.',
+ daily:'تحدّي اليوم',dailyD:'اقرأ فصلًا وأجب عن الأسئلة: ٣٠ نقطة إضافية!',dailyIdea:'فكرة اليوم: {x}',dailyGo:'أقبل التحدّي',dailyDone:'نجحت في تحدّي اليوم! عد غدًا للتحدّي التالي.',dailyWin:'نجحت في تحدّي اليوم! +٣٠ نقطة',
+ parents:'ركن الوالدين',pWeek:'هذا الأسبوع',pMin:'دقيقة',pPages:'صفحات',pChaps:'فصول منتهية',pScore:'إجابات صحيحة',pWords:'كلمات في القاموس',pRead:'القراءة بصوت عالٍ',pBooks:'الكتب',pNone:'لا توجد قراءة بعد.',pDay:'اليوم',
+ cards:'راجع كلماتي',cardsN:'{n} للمراجعة',cardTap:'المس البطاقة لترى الترجمة',cardKnew:'كنت أعرفها',cardAgain:'مرة أخرى',cardsDone:'أحسنت، راجعت كل كلماتك لهذا اليوم!',
+ offline:'بلا إنترنت: القصص التي فتحتها من قبل ما زالت تعمل.'}};
+for(const l of LANGS)Object.assign(T[l],FEAT[l]);
+const dayAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// reading log for the parents' corner
+function logDay(){st.log=st.log||{};const d=today();if(!st.log[d]){st.log[d]={s:0,p:0,c:0,q:0,ok:0,rw:0,rt:0};const ks=Object.keys(st.log).sort();while(ks.length>60)delete st.log[ks.shift()]}return st.log[d]}
+let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,()=>lastAct=Date.now(),{passive:true}));
+setInterval(()=>{if(location.hash.startsWith('#book-')&&document.visibilityState==='visible'&&(Date.now()-lastAct<120000||talking||reading)){logDay().s+=15;save()}},15000);
+// daily challenge
+function dailyIdea(){const s=T[st.ui].sugg,d=new Date();return s[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%s.length]}
+function dailyHtml(){const done=st.daily===today();return `<section class="daily ${done?'done':''}"><span class="de" aria-hidden="true">${done?'🏆':'⭐'}</span><div><h2>${t('daily')}</h2><p>${done?t('dailyDone'):t('dailyD')}</p>${done?'':`<p class="idea">${esc(t('dailyIdea').replace('{x}',dailyIdea()))}</p>`}</div>${done?'':`<button class="big go" data-act="daily">${t('dailyGo')}</button>`}</section>`}
+function dailyWin(){if(st.daily===today())return;st.daily=today();save();setTimeout(()=>{addXP(30);toast(t('dailyWin'))},900)}
+// mic: read aloud and see the words read well
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function pageWords(){return[...document.querySelectorAll('#chap .text .w')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width)return false;const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===e||e.contains(h))})}
+function micStart(btn){
+  if(!SR||!cur)return;if(rec){rec.stop();return}
+  halt();const vl=cur.b.vl||cur.b.lang,ws=pageWords();if(!ws.length)return;
+  ws.forEach(w=>w.classList.remove('ok'));const keys=ws.map(w=>norm(w.textContent));
+  rec=new SR();rec.lang={ar:'ar-SA',fr:'fr-FR',en:'en-US'}[vl];rec.continuous=true;rec.interimResults=true;
+  let heard=false,stopT=setTimeout(()=>rec&&rec.stop(),90000);
+  btn.classList.add('on');toast(t('micT'));
+  rec.onresult=e=>{heard=true;const said=[...e.results].map(r=>r[0].transcript).join(' ').split(/\s+/).map(norm).filter(Boolean);
+    let p=0;const ok=new Set();for(const w of said){for(let k=p;k<Math.min(keys.length,p+8);k++){if(keys[k]&&keys[k]===w){ok.add(k);p=k+1;break}}}
+    ok.forEach(k=>ws[k].classList.add('ok'))};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(t('micErr'))};
+  rec.onend=()=>{clearTimeout(stopT);rec=null;btn.classList.remove('on');
+    const n=ws.filter(w=>w.classList.contains('ok')).length,tot=keys.filter(Boolean).length;
+    if(!heard||!n)return toast(t('micNo'));
+    const L=logDay();L.rw+=n;L.rt+=tot;touchDay();save();toast(t('micRes').replace('{a}',n).replace('{b}',tot));addXP(Math.max(2,Math.round(10*n/tot)))};
+  try{rec.start()}catch(e){rec=null;btn.classList.remove('on')}
+}
+// parents' corner
+function openParents(){
+  const L=st.log||{},days=[...Array(7)].map((_,k)=>dayAdd(k-6)),fmt=d=>new Date(d+'T12:00').toLocaleDateString(st.ui==='ar'?'ar':st.ui,{weekday:'short',day:'numeric'});
+  const sum=f=>days.reduce((a,d)=>a+((L[d]||{})[f]||0),0),all=f=>Object.values(L).reduce((a,x)=>a+(x[f]||0),0);
+  const q=all('q'),ok=all('ok'),rt=all('rt'),rw=all('rw');
+  openSheet(`<h2 style="margin-top:0">👪 ${t('parents')}</h2>
+  <div class="pgrid"><div><b>${Math.round(sum('s')/60)}</b><small>${t('pMin')} · ${t('pWeek')}</small></div><div><b>${all('c')}</b><small>${t('pChaps')}</small></div><div><b>${q?Math.round(100*ok/q)+'%':'–'}</b><small>${t('pScore')}</small></div><div><b>${st.words.length}</b><small>${t('pWords')}</small></div>${rt?`<div><b>${Math.round(100*rw/rt)}%</b><small>${t('pRead')}</small></div>`:''}</div>
+  <table class="ptab"><thead><tr><th>${t('pDay')}</th><th>${t('pMin')}</th><th>${t('pPages')}</th><th>${t('pChaps')}</th></tr></thead><tbody>${days.map(d=>{const x=L[d]||{};return `<tr><td>${esc(fmt(d))}</td><td>${Math.round((x.s||0)/60)}</td><td>${x.p||0}</td><td>${x.c||0}</td></tr>`}).join('')}</tbody></table>
+  <h3>${t('pBooks')}</h3>${st.books.length?`<ul class="pbooks">${st.books.map(b=>{const d=b.ch.filter(c=>c.done);const qq=d.reduce((a,c)=>a+Object.keys(c.ans||{}).length,0);const oo=d.reduce((a,c)=>a+((c.data&&c.data.qz&&c.data.qz[c.ql||b.lang])||[]).filter((x,k)=>c.ans&&c.ans[k]===+x.answer).length,0);return `<li><span dir="auto">${esc(b.title)}</span><small>${LN[b.lang]} · ${d.length}/${b.ch.length} · ${qq?oo+'/'+qq:'–'}</small></li>`}).join('')}</ul>`:`<p>${t('pNone')}</p>`}
+  <div class="end"><button class="ghost" data-act="close">${t('close')}</button></div>`);
+}
+// word cards (spaced review)
+const BOXD=[1,2,4,8,16];
+const dueWords=()=>st.words.filter(w=>!w.due||w.due<=today());
+let deck=null;
+function openCards(){deck={q:dueWords().slice(0,20),k:0,show:false};cardShow()}
+function cardShow(){
+  if(!deck)return;const w=deck.q[deck.k];
+  if(!w){deck=null;save();openSheet(`<div class="cardz"><p class="de" aria-hidden="true">🌟</p><h2>${t('cardsDone')}</h2><div class="end"><button class="big go" data-act="close">${t('close')}</button></div></div>`);return}
+  const tr=LANGS.filter(l=>l!==w.lang&&w[l]);
+  openSheet(`<div class="cardz"><small>${deck.k+1} / ${deck.q.length}</small><button class="wcard ${deck.show?'flip':''}" data-act="cardflip"><span class="wf" lang="${w.lang}" dir="${dirOf(w.lang)}">${w.meaning&&/\p{Extended_Pictographic}/u.test(w.meaning)?esc(w.meaning)+' ':''}${esc(w.w)}</span>${deck.show?`<span class="wb">${tr.map(l=>`<span lang="${l}" dir="${dirOf(l)}"><small>${LN[l]}</small> ${esc(w[l])}</span>`).join('')}</span>`:`<small>${t('cardTap')}</small>`}</button>
+  <button class="mini" data-act="sayw" data-w="${esc(w.w)}" data-l="${w.lang}" aria-label="${esc(t('readall'))}">${ico.spk}</button>
+  ${deck.show?`<div class="end"><button class="big alt" data-act="card" data-ok="0">${t('cardAgain')}</button><button class="big go" data-act="card" data-ok="1">${t('cardKnew')}</button></div>`:''}</div>`);
+  if(!deck.show)speak([{text:w.w,id:'w'}],w.lang);
+}
+function cardAns(ok){if(!deck)return;const w=deck.q[deck.k];
+  if(ok){w.box=Math.min(4,(w.box||0)+1);w.due=dayAdd(BOXD[w.box]);addXP(2)}else{w.box=0;w.due=today();deck.q.push(w)}
+  touchDay();save();deck.k++;deck.show=false;cardShow()}
+// offline
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+addEventListener('offline',()=>toast(t('offline')));
 
 /* ---------- events ---------- */
 const acts={
@@ -1108,14 +1281,23 @@ const acts={
   find:()=>findStories(),
   pickws:el=>pickWs(+el.dataset.k),
   bookmode:()=>{halt();st.book=!st.book;save();viewBook(cur.b,cur.i,cur.pg)},
-  help:openHelp,
+  help:()=>startTour(),
+  tnext:()=>tourNext(),
+  mic:el=>micStart(el),
+  daily:()=>{addTab='make';pick.topic=dailyIdea().replace(/^\S+\s/,'');pick.lang=st.ui;go('add')},
+  parents:()=>openParents(),
+  cards:()=>openCards(),
+  cardflip:()=>{if(deck){deck.show=!deck.show;cardShow()}},
+  card:el=>cardAns(el.dataset.ok==='1'),
+  tskip:()=>endTour(),
+  tsound:()=>{if(!tour)return;tour.mute=!tour.mute;st.tmute=tour.mute;save();if(tour.mute)stopTalk();tourShow()},
   seen:()=>{st.seen=1;save();closeSheet()},
   uil:el=>{uiPick=el.dataset.l;document.querySelectorAll('[data-act=uil]').forEach(b=>b.classList.toggle('on',b===el))},
   saveset:()=>{st.pics=!!($('#pcs')||{}).checked;st.mail=(($('#ml')||{}).value||'').trim();st.voice=st.voice||{};for(const l of LANGS){const e=$('#v_'+l);if(e)st.voice[l]=e.value}st.name=($('#nm').value||'').trim().slice(0,30)||'Fadi';st.rate=+$('#rt').value||1;if(uiPick)st.ui=uiPick;uiPick=null;save();closeSheet();route()}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&acts[el.dataset.act]){e.preventDefault();acts[el.dataset.act](el,e)}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)return closeSheet();if(!$('#pager')||!$('#ov').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||''))return;const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight')turn(rtl?-1:1);else if(e.key==='ArrowLeft')turn(rtl?1:-1)});
+document.addEventListener('keydown',e=>{if(tour){if(e.key==='Escape')endTour();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault()}return}if(e.key==='Escape'&&!$('#ov').hidden)return closeSheet();if(!$('#pager')||!$('#ov').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||''))return;const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight')turn(rtl?-1:1);else if(e.key==='ArrowLeft')turn(rtl?1:-1)});
 let tx0=null;document.addEventListener('touchstart',e=>{tx0=e.target.closest('#chap:not(.bk)')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)<70)return;const rtl=document.documentElement.dir==='rtl';turn((dx<0)!==rtl?1:-1)},{passive:true});
 function turn(dl){
@@ -1124,7 +1306,7 @@ function turn(dl){
   if(cur.flip){const f=cur.flip;if(dl>0?f.canNext():f.canPrev()){dl>0?f.next():f.prev();return}
     if(dl>0){cur.pg=N-1;renderChap();scrollTo({top:0});return}
     if(i>0){viewBook(b,i-1,-1);scrollTo({top:0})}return}
-  if(np>=0&&np<N){cur.pg=np;renderChap()}
+  if(np>=0&&np<N){cur.pg=np;if(dl>0){logDay().p++;save()}renderChap()}
   else if(np>=N&&i+1<b.ch.length)viewBook(b,i+1,0);
   else if(np<0&&i>0)viewBook(b,i-1,-1);
   else return;
@@ -1132,7 +1314,7 @@ function turn(dl){
 }
 addEventListener('hashchange',route);
 route();
-if(!st.seen)setTimeout(openHelp,400);
+if(!st.seen)setTimeout(startTour,400);
 }
 </script>
 </body>
